@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tariffs, two years on</title>
+<meta name="description" content="A data follow-up to the January 2025 video 'The REAL Reason the US Is Betting on Tariffs': tariffs, trade, prices, factory jobs by industry and the factory-investment pipeline, as of December 2026.">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root {
+  --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --color-fg: #1a1a1a; --color-fg-muted: #666666; --color-bg: #f7f7f5; --color-panel: #ffffff; --color-border-line: #e4e4e0;
+  --color-ok: #0a7a1f; --color-warn: #9a6200; --color-bad: #c0302f;
+  --cds-text-secondary: #666666; --cds-chart-grid: #ececec; --cds-chart-axis: #c2c2c2; --cds-chart-reference: #8a8a8a;
+  --cds-surface-popover: #ffffff; --cds-border: #dddddd; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.12);
+  --cds-font-size-caption: 13px; --cds-font-size-body: 16px; --cds-font-size-title: 26px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 40px;
+  --cds-pad-md: 12px; --cds-pad-lg: 20px; --cds-radius: 12px;
+  --s0: #257de0; --s1: #f47230; --s2: #00b894;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fg: #efefef; --color-fg-muted: #a0a0a0; --color-bg: #141414; --color-panel: #1e1e1e; --color-border-line: #333333;
+    --color-ok: #3fbf5a; --color-warn: #e0a838; --color-bad: #f06a6a;
+    --cds-text-secondary: #9c9c9c; --cds-chart-grid: #2e2e2e; --cds-chart-axis: #474747; --cds-chart-reference: #8a8a8a;
+    --cds-surface-popover: #262626; --cds-border: #3a3a3a; --cds-shadow-popover: 0 4px 14px rgba(0,0,0,.5);
+    --s0: #338ced; --s1: #e76624; --s2: #00a888;
+  }
+}
+html { background: var(--color-bg); color-scheme: light dark; }
+body { margin: 0; padding: 32px 20px 64px; }
+.dash-skeleton { opacity: .4; }
+.tw-foot { max-width: 980px; margin: 40px auto 0; font: 13px/1.5 var(--font-anthropic-sans); color: var(--color-fg-muted); }
+</style>
+<script>
+window.__D = {"china_share":[{"month":"2017-12","china_share_pct":21.59},{"month":"2018-01","china_share_pct":21.65},{"month":"2018-02","china_share_pct":21.73},{"month":"2018-03","china_share_pct":21.74},{"month":"2018-04","china_share_pct":21.63},{"month":"2018-05","china_share_pct":21.57},{"month":"2018-06","china_share_pct":21.52},{"month":"2018-07","china_share_pct":21.48},{"month":"2018-08","china_share_pct":21.38},{"month":"2018-09","china_share_pct":21.38},{"month":"2018-10","china_share_pct":21.36},{"month":"2018-11","china_share_pct":21.23},{"month":"2018-12","china_share_pct":21.23},{"month":"2019-01","china_share_pct":21.04},{"month":"2019-02","china_share_pct":20.82},{"month":"2019-03","china_share_pct":20.52},{"month":"2019-04","china_share_pct":20.38},{"month":"2019-05","china_share_pct":20.14},{"month":"2019-06","china_share_pct":19.92},{"month":"2019-07","china_share_pct":19.71},{"month":"2019-08","china_share_pct":19.47},{"month":"2019-09","china_share_pct":19.15},{"month":"2019-10","china_share_pct":18.78},{"month":"2019-11","china_share_pct":18.45},{"month":"2019-12","china_share_pct":18.02},{"month":"2020-01","china_share_pct":17.74},{"month":"2020-02","china_share_pct":17.4},{"month":"2020-03","china_share_pct":17.07},{"month":"2020-04","china_share_pct":17.2},{"month":"2020-05","china_share_pct":17.44},{"month":"2020-06","china_share_pct":17.64},{"month":"2020-07","china_share_pct":17.71},{"month":"2020-08","china_share_pct":17.76},{"month":"2020-09","china_share_pct":17.85},{"month":"2020-10","china_share_pct":18.02},{"month":"2020-11","china_share_pct":18.29},{"month":"2020-12","china_share_pct":18.55},{"month":"2021-01","china_share_pct":18.67},{"month":"2021-02","china_share_pct":18.99},{"month":"2021-03","china_share_pct":19.53},{"month":"2021-04","china_share_pct":19.33},{"month":"2021-05","china_share_pct":18.92},{"month":"2021-06","china_share_pct":18.57},{"month":"2021-07","china_share_pct":18.29},{"month":"2021-08","china_share_pct":18.12},{"month":"2021-09","china_share_pct":18.11},{"month":"2021-10","china_share_pct":17.99},{"month":"2021-11","china_share_pct":17.83},{"month":"2021-12","china_share_pct":17.83},{"month":"2022-01","china_share_pct":17.87},{"month":"2022-02","china_share_pct":17.89},{"month":"2022-03","china_share_pct":17.79},{"month":"2022-04","china_share_pct":17.64},{"month":"2022-05","china_share_pct":17.54},{"month":"2022-06","china_share_pct":17.57},{"month":"2022-07","china_share_pct":17.57},{"month":"2022-08","china_share_pct":17.63},{"month":"2022-09","china_share_pct":17.53},{"month":"2022-10","china_share_pct":17.27},{"month":"2022-11","china_share_pct":16.93},{"month":"2022-12","china_share_pct":16.55},{"month":"2023-01","china_share_pct":16.25},{"month":"2023-02","china_share_pct":15.91},{"month":"2023-03","china_share_pct":15.58},{"month":"2023-04","china_share_pct":15.4},{"month":"2023-05","china_share_pct":15.28},{"month":"2023-06","china_share_pct":14.96},{"month":"2023-07","china_share_pct":14.69},{"month":"2023-08","china_share_pct":14.32},{"month":"2023-09","china_share_pct":14.07},{"month":"2023-10","china_share_pct":14.02},{"month":"2023-11","china_share_pct":13.98},{"month":"2023-12","china_share_pct":13.89},{"month":"2024-01","china_share_pct":13.83},{"month":"2024-02","china_share_pct":13.85},{"month":"2024-03","china_share_pct":13.78},{"month":"2024-04","china_share_pct":13.69},{"month":"2024-05","china_share_pct":13.6},{"month":"2024-06","china_share_pct":13.51},{"month":"2024-07","china_share_pct":13.57},{"month":"2024-08","china_share_pct":13.59},{"month":"2024-09","china_share_pct":13.58},{"month":"2024-10","china_share_pct":13.55},{"month":"2024-11","china_share_pct":13.52},{"month":"2024-12","china_share_pct":13.49},{"month":"2025-01","china_share_pct":13.4},{"month":"2025-02","china_share_pct":13.16},{"month":"2025-03","china_share_pct":12.84},{"month":"2025-04","china_share_pct":12.64},{"month":"2025-05","china_share_pct":12.2},{"month":"2025-06","china_share_pct":11.79},{"month":"2025-07","china_share_pct":11.36},{"month":"2025-08","china_share_pct":10.98},{"month":"2025-09","china_share_pct":10.45},{"month":"2025-10","china_share_pct":9.98},{"month":"2025-11","china_share_pct":9.5},{"month":"2025-12","china_share_pct":9.04},{"month":"2026-01","china_share_pct":8.56},{"month":"2026-02","china_share_pct":8.27},{"month":"2026-03","china_share_pct":8.11},{"month":"2026-04","china_share_pct":7.88},{"month":"2026-05","china_share_pct":7.87},{"month":"2026-06","china_share_pct":7.95},{"month":"2026-07","china_share_pct":7.88},{"month":"2026-08","china_share_pct":7.77},{"month":"2026-09","china_share_pct":7.83},{"month":"2026-10","china_share_pct":7.83}],"factory_construction":[{"month":"2014-01","spending_bn":55.8},{"month":"2014-02","spending_bn":54.3},{"month":"2014-03","spending_bn":51.7},{"month":"2014-04","spending_bn":54.3},{"month":"2014-05","spending_bn":53.7},{"month":"2014-06","spending_bn":58.9},{"month":"2014-07","spending_bn":58.2},{"month":"2014-08","spending_bn":59.8},{"month":"2014-09","spending_bn":62.1},{"month":"2014-10","spending_bn":71.3},{"month":"2014-11","spending_bn":73.7},{"month":"2014-12","spending_bn":71.6},{"month":"2015-01","spending_bn":76.7},{"month":"2015-02","spending_bn":80.3},{"month":"2015-03","spending_bn":80.9},{"month":"2015-04","spending_bn":83.0},{"month":"2015-05","spending_bn":84.4},{"month":"2015-06","spending_bn":88.8},{"month":"2015-07","spending_bn":83.2},{"month":"2015-08","spending_bn":84.4},{"month":"2015-09","spending_bn":87.4},{"month":"2015-10","spending_bn":85.5},{"month":"2015-11","spending_bn":84.2},{"month":"2015-12","spending_bn":80.0},{"month":"2016-01","spending_bn":77.9},{"month":"2016-02","spending_bn":80.0},{"month":"2016-03","spending_bn":80.9},{"month":"2016-04","spending_bn":80.8},{"month":"2016-05","spending_bn":82.0},{"month":"2016-06","spending_bn":82.9},{"month":"2016-07","spending_bn":82.4},{"month":"2016-08","spending_bn":80.8},{"month":"2016-09","spending_bn":78.0},{"month":"2016-10","spending_bn":75.6},{"month":"2016-11","spending_bn":77.4},{"month":"2016-12","spending_bn":76.5},{"month":"2017-01","spending_bn":73.0},{"month":"2017-02","spending_bn":70.1},{"month":"2017-03","spending_bn":72.3},{"month":"2017-04","spending_bn":71.5},{"month":"2017-05","spending_bn":73.9},{"month":"2017-06","spending_bn":71.2},{"month":"2017-07","spending_bn":70.8},{"month":"2017-08","spending_bn":68.3},{"month":"2017-09","spending_bn":69.0},{"month":"2017-10","spending_bn":69.3},{"month":"2017-11","spending_bn":69.9},{"month":"2017-12","spending_bn":70.3},{"month":"2018-01","spending_bn":68.9},{"month":"2018-02","spending_bn":71.9},{"month":"2018-03","spending_bn":70.0},{"month":"2018-04","spending_bn":70.3},{"month":"2018-05","spending_bn":72.0},{"month":"2018-06","spending_bn":72.0},{"month":"2018-07","spending_bn":70.7},{"month":"2018-08","spending_bn":75.1},{"month":"2018-09","spending_bn":74.8},{"month":"2018-10","spending_bn":73.8},{"month":"2018-11","spending_bn":74.0},{"month":"2018-12","spending_bn":76.9},{"month":"2019-01","spending_bn":77.2},{"month":"2019-02","spending_bn":81.0},{"month":"2019-03","spending_bn":81.4},{"month":"2019-04","spending_bn":82.1},{"month":"2019-05","spending_bn":81.4},{"month":"2019-06","spending_bn":81.8},{"month":"2019-07","spending_bn":81.8},{"month":"2019-08","spending_bn":81.5},{"month":"2019-09","spending_bn":81.7},{"month":"2019-10","spending_bn":79.5},{"month":"2019-11","spending_bn":81.8},{"month":"2019-12","spending_bn":81.0},{"month":"2020-01","spending_bn":79.5},{"month":"2020-02","spending_bn":78.0},{"month":"2020-03","spending_bn":78.4},{"month":"2020-04","spending_bn":74.1},{"month":"2020-05","spending_bn":73.4},{"month":"2020-06","spending_bn":75.0},{"month":"2020-07","spending_bn":76.0},{"month":"2020-08","spending_bn":74.3},{"month":"2020-09","spending_bn":73.5},{"month":"2020-10","spending_bn":75.1},{"month":"2020-11","spending_bn":73.6},{"month":"2020-12","spending_bn":74.8},{"month":"2021-01","spending_bn":76.4},{"month":"2021-02","spending_bn":75.9},{"month":"2021-03","spending_bn":77.9},{"month":"2021-04","spending_bn":76.7},{"month":"2021-05","spending_bn":76.4},{"month":"2021-06","spending_bn":79.3},{"month":"2021-07","spending_bn":80.9},{"month":"2021-08","spending_bn":81.4},{"month":"2021-09","spending_bn":83.0},{"month":"2021-10","spending_bn":87.2},{"month":"2021-11","spending_bn":93.5},{"month":"2021-12","spending_bn":94.6},{"month":"2022-01","spending_bn":97.9},{"month":"2022-02","spending_bn":100.3},{"month":"2022-03","spending_bn":104.1},{"month":"2022-04","spending_bn":111.6},{"month":"2022-05","spending_bn":116.1},{"month":"2022-06","spending_bn":116.7},{"month":"2022-07","spending_bn":127.0},{"month":"2022-08","spending_bn":128.1},{"month":"2022-09","spending_bn":139.5},{"month":"2022-10","spending_bn":141.4},{"month":"2022-11","spending_bn":153.1},{"month":"2022-12","spending_bn":159.2},{"month":"2023-01","spending_bn":172.1},{"month":"2023-02","spending_bn":179.1},{"month":"2023-03","spending_bn":187.4},{"month":"2023-04","spending_bn":199.2},{"month":"2023-05","spending_bn":197.6},{"month":"2023-06","spending_bn":200.8},{"month":"2023-07","spending_bn":202.1},{"month":"2023-08","spending_bn":206.4},{"month":"2023-09","spending_bn":205.1},{"month":"2023-10","spending_bn":218.8},{"month":"2023-11","spending_bn":226.9},{"month":"2023-12","spending_bn":230.3},{"month":"2024-01","spending_bn":233.8},{"month":"2024-02","spending_bn":235.2},{"month":"2024-03","spending_bn":238.7},{"month":"2024-04","spending_bn":242.4},{"month":"2024-05","spending_bn":243.3},{"month":"2024-06","spending_bn":248.9},{"month":"2024-07","spending_bn":248.2},{"month":"2024-08","spending_bn":249.8},{"month":"2024-09","spending_bn":250.2},{"month":"2024-10","spending_bn":246.5},{"month":"2024-11","spending_bn":250.1},{"month":"2024-12","spending_bn":242.0},{"month":"2025-01","spending_bn":237.5},{"month":"2025-02","spending_bn":237.2},{"month":"2025-03","spending_bn":227.3},{"month":"2025-04","spending_bn":227.6},{"month":"2025-05","spending_bn":223.8},{"month":"2025-06","spending_bn":219.6},{"month":"2025-07","spending_bn":215.6},{"month":"2025-08","spending_bn":211.1},{"month":"2025-09","spending_bn":205.0},{"month":"2025-10","spending_bn":202.7},{"month":"2025-11","spending_bn":195.2},{"month":"2025-12","spending_bn":181.8},{"month":"2026-01","spending_bn":184.2},{"month":"2026-02","spending_bn":181.9},{"month":"2026-03","spending_bn":179.8},{"month":"2026-04","spending_bn":177.0},{"month":"2026-05","spending_bn":173.6},{"month":"2026-06","spending_bn":171.2},{"month":"2026-07","spending_bn":169.9},{"month":"2026-08","spending_bn":169.5},{"month":"2026-09","spending_bn":169.5},{"month":"2026-10","spending_bn":168.6}],"imports_by_country":[{"year":"2017","country":"China","imports_jan_oct_bn":413},{"year":"2018","country":"China","imports_jan_oct_bn":446},{"year":"2019","country":"China","imports_jan_oct_bn":380},{"year":"2020","country":"China","imports_jan_oct_bn":346},{"year":"2021","country":"China","imports_jan_oct_bn":407},{"year":"2022","country":"China","imports_jan_oct_bn":462},{"year":"2023","country":"China","imports_jan_oct_bn":358},{"year":"2024","country":"China","imports_jan_oct_bn":364},{"year":"2025","country":"China","imports_jan_oct_bn":267},{"year":"2026","country":"China","imports_jan_oct_bn":248},{"year":"2017","country":"Vietnam","imports_jan_oct_bn":39},{"year":"2018","country":"Vietnam","imports_jan_oct_bn":41},{"year":"2019","country":"Vietnam","imports_jan_oct_bn":55},{"year":"2020","country":"Vietnam","imports_jan_oct_bn":65},{"year":"2021","country":"Vietnam","imports_jan_oct_bn":83},{"year":"2022","country":"Vietnam","imports_jan_oct_bn":110},{"year":"2023","country":"Vietnam","imports_jan_oct_bn":94},{"year":"2024","country":"Vietnam","imports_jan_oct_bn":112},{"year":"2025","country":"Vietnam","imports_jan_oct_bn":158},{"year":"2026","country":"Vietnam","imports_jan_oct_bn":242},{"year":"2017","country":"Taiwan","imports_jan_oct_bn":35},{"year":"2018","country":"Taiwan","imports_jan_oct_bn":37},{"year":"2019","country":"Taiwan","imports_jan_oct_bn":45},{"year":"2020","country":"Taiwan","imports_jan_oct_bn":49},{"year":"2021","country":"Taiwan","imports_jan_oct_bn":63},{"year":"2022","country":"Taiwan","imports_jan_oct_bn":77},{"year":"2023","country":"Taiwan","imports_jan_oct_bn":73},{"year":"2024","country":"Taiwan","imports_jan_oct_bn":97},{"year":"2025","country":"Taiwan","imports_jan_oct_bn":156},{"year":"2026","country":"Taiwan","imports_jan_oct_bn":248},{"year":"2017","country":"Mexico","imports_jan_oct_bn":260},{"year":"2018","country":"Mexico","imports_jan_oct_bn":287},{"year":"2019","country":"Mexico","imports_jan_oct_bn":300},{"year":"2020","country":"Mexico","imports_jan_oct_bn":264},{"year":"2021","country":"Mexico","imports_jan_oct_bn":315},{"year":"2022","country":"Mexico","imports_jan_oct_bn":380},{"year":"2023","country":"Mexico","imports_jan_oct_bn":397},{"year":"2024","country":"Mexico","imports_jan_oct_bn":422},{"year":"2025","country":"Mexico","imports_jan_oct_bn":448},{"year":"2026","country":"Mexico","imports_jan_oct_bn":549},{"year":"2017","country":"Canada","imports_jan_oct_bn":248},{"year":"2018","country":"Canada","imports_jan_oct_bn":269},{"year":"2019","country":"Canada","imports_jan_oct_bn":266},{"year":"2020","country":"Canada","imports_jan_oct_bn":221},{"year":"2021","country":"Canada","imports_jan_oct_bn":291},{"year":"2022","country":"Canada","imports_jan_oct_bn":370},{"year":"2023","country":"Canada","imports_jan_oct_bn":349},{"year":"2024","country":"Canada","imports_jan_oct_bn":342},{"year":"2025","country":"Canada","imports_jan_oct_bn":322},{"year":"2026","country":"Canada","imports_jan_oct_bn":340},{"year":"2017","country":"India","imports_jan_oct_bn":41},{"year":"2018","country":"India","imports_jan_oct_bn":46},{"year":"2019","country":"India","imports_jan_oct_bn":49},{"year":"2020","country":"India","imports_jan_oct_bn":41},{"year":"2021","country":"India","imports_jan_oct_bn":60},{"year":"2022","country":"India","imports_jan_oct_bn":73},{"year":"2023","country":"India","imports_jan_oct_bn":70},{"year":"2024","country":"India","imports_jan_oct_bn":73},{"year":"2025","country":"India","imports_jan_oct_bn":88},{"year":"2026","country":"India","imports_jan_oct_bn":87}],"industry_change":[{"industry":"All manufacturing","jobs_jan_2025_k":12673,"jobs_latest_k":12697,"jobs_latest_month":"2026-11","jobs_change_pct":0.2,"output_change_pct":2.6,"jobs_series":"MANEMP","output_series":"IPMAN"},{"industry":"Transformers & switchgear","jobs_jan_2025_k":157.3,"jobs_latest_k":170.8,"jobs_latest_month":"2026-10","jobs_change_pct":8.6,"output_change_pct":null,"jobs_series":"CES3133530001","output_series":null},{"industry":"Communications equipment","jobs_jan_2025_k":78.8,"jobs_latest_k":84.6,"jobs_latest_month":"2026-11","jobs_change_pct":7.4,"output_change_pct":null,"jobs_series":"CES3133420001","output_series":null},{"industry":"Aerospace","jobs_jan_2025_k":565.1,"jobs_latest_k":600.2,"jobs_latest_month":"2026-10","jobs_change_pct":6.2,"output_change_pct":7.9,"jobs_series":"CES3133640001","output_series":"IPG3364T9S"},{"industry":"Electrical equipment & appliances","jobs_jan_2025_k":426.4,"jobs_latest_k":449.3,"jobs_latest_month":"2026-11","jobs_change_pct":5.4,"output_change_pct":-3.8,"jobs_series":"CES3133500001","output_series":"IPG335S"},{"industry":"Batteries & wire","jobs_jan_2025_k":177.1,"jobs_latest_k":186.6,"jobs_latest_month":"2026-10","jobs_change_pct":5.4,"output_change_pct":null,"jobs_series":"CES3133590001","output_series":null},{"industry":"Car & truck assembly","jobs_jan_2025_k":284.4,"jobs_latest_k":297.6,"jobs_latest_month":"2026-10","jobs_change_pct":4.6,"output_change_pct":null,"jobs_series":"CES3133610001","output_series":null},{"industry":"HVAC & refrigeration","jobs_jan_2025_k":148.9,"jobs_latest_k":155.2,"jobs_latest_month":"2026-10","jobs_change_pct":4.2,"output_change_pct":null,"jobs_series":"CES3133340001","output_series":null},{"industry":"Pharmaceuticals","jobs_jan_2025_k":353.1,"jobs_latest_k":365.0,"jobs_latest_month":"2026-10","jobs_change_pct":3.4,"output_change_pct":5.4,"jobs_series":"CES3232540001","output_series":"IPG3254S"},{"industry":"Primary metals","jobs_jan_2025_k":363.9,"jobs_latest_k":375.5,"jobs_latest_month":"2026-11","jobs_change_pct":3.2,"output_change_pct":null,"jobs_series":"CES3133100001","output_series":null},{"industry":"Iron & steel mills","jobs_jan_2025_k":84.0,"jobs_latest_k":84.9,"jobs_latest_month":"2026-10","jobs_change_pct":1.1,"output_change_pct":10.1,"jobs_series":"CES3133110001","output_series":"IPG3311A2S"},{"industry":"Motor vehicles & parts","jobs_jan_2025_k":974.9,"jobs_latest_k":967.0,"jobs_latest_month":"2026-10","jobs_change_pct":-0.8,"output_change_pct":12.6,"jobs_series":"CES3133610001+CES3133620001+CES3133630001","output_series":"IPG3361T3S"},{"industry":"Semiconductors & components","jobs_jan_2025_k":387.4,"jobs_latest_k":378.8,"jobs_latest_month":"2026-11","jobs_change_pct":-2.2,"output_change_pct":16.5,"jobs_series":"CES3133440001","output_series":"IPG3344S"},{"industry":"Computers & peripherals","jobs_jan_2025_k":101.9,"jobs_latest_k":99.5,"jobs_latest_month":"2026-11","jobs_change_pct":-2.4,"output_change_pct":null,"jobs_series":"CES3133410001","output_series":null},{"industry":"Auto parts","jobs_jan_2025_k":531.8,"jobs_latest_k":515.5,"jobs_latest_month":"2026-10","jobs_change_pct":-3.1,"output_change_pct":null,"jobs_series":"CES3133630001","output_series":null},{"industry":"Furniture","jobs_jan_2025_k":337.4,"jobs_latest_k":325.8,"jobs_latest_month":"2026-11","jobs_change_pct":-3.4,"output_change_pct":-6.4,"jobs_series":"CES3133700001","output_series":"IPG337S"},{"industry":"Household appliances","jobs_jan_2025_k":58.2,"jobs_latest_k":55.6,"jobs_latest_month":"2026-10","jobs_change_pct":-4.5,"output_change_pct":-9.0,"jobs_series":"CES3133520001","output_series":"IPG3352S"},{"industry":"Textile mills","jobs_jan_2025_k":83.5,"jobs_latest_k":77.9,"jobs_latest_month":"2026-11","jobs_change_pct":-6.7,"output_change_pct":null,"jobs_series":"CES3231300001","output_series":null},{"industry":"Apparel","jobs_jan_2025_k":81.8,"jobs_latest_k":69.9,"jobs_latest_month":"2026-11","jobs_change_pct":-14.5,"output_change_pct":-11.1,"jobs_series":"CES3231500001","output_series":"IPG315A6S"}],"manufacturing":[{"month":"2000-01","jobs_thousands":17284},{"month":"2000-02","jobs_thousands":17284},{"month":"2000-03","jobs_thousands":17302},{"month":"2000-04","jobs_thousands":17299},{"month":"2000-05","jobs_thousands":17278},{"month":"2000-06","jobs_thousands":17295},{"month":"2000-07","jobs_thousands":17322},{"month":"2000-08","jobs_thousands":17287},{"month":"2000-09","jobs_thousands":17229},{"month":"2000-10","jobs_thousands":17217},{"month":"2000-11","jobs_thousands":17202},{"month":"2000-12","jobs_thousands":17181},{"month":"2001-01","jobs_thousands":17105},{"month":"2001-02","jobs_thousands":17030},{"month":"2001-03","jobs_thousands":16938},{"month":"2001-04","jobs_thousands":16802},{"month":"2001-05","jobs_thousands":16660},{"month":"2001-06","jobs_thousands":16513},{"month":"2001-07","jobs_thousands":16381},{"month":"2001-08","jobs_thousands":16233},{"month":"2001-09","jobs_thousands":16116},{"month":"2001-10","jobs_thousands":15973},{"month":"2001-11","jobs_thousands":15825},{"month":"2001-12","jobs_thousands":15712},{"month":"2002-01","jobs_thousands":15588},{"month":"2002-02","jobs_thousands":15518},{"month":"2002-03","jobs_thousands":15443},{"month":"2002-04","jobs_thousands":15392},{"month":"2002-05","jobs_thousands":15338},{"month":"2002-06","jobs_thousands":15297},{"month":"2002-07","jobs_thousands":15256},{"month":"2002-08","jobs_thousands":15171},{"month":"2002-09","jobs_thousands":15119},{"month":"2002-10","jobs_thousands":15059},{"month":"2002-11","jobs_thousands":14992},{"month":"2002-12","jobs_thousands":14911},{"month":"2003-01","jobs_thousands":14867},{"month":"2003-02","jobs_thousands":14780},{"month":"2003-03","jobs_thousands":14721},{"month":"2003-04","jobs_thousands":14608},{"month":"2003-05","jobs_thousands":14558},{"month":"2003-06","jobs_thousands":14493},{"month":"2003-07","jobs_thousands":14403},{"month":"2003-08","jobs_thousands":14376},{"month":"2003-09","jobs_thousands":14346},{"month":"2003-10","jobs_thousands":14334},{"month":"2003-11","jobs_thousands":14316},{"month":"2003-12","jobs_thousands":14299},{"month":"2004-01","jobs_thousands":14291},{"month":"2004-02","jobs_thousands":14279},{"month":"2004-03","jobs_thousands":14287},{"month":"2004-04","jobs_thousands":14315},{"month":"2004-05","jobs_thousands":14342},{"month":"2004-06","jobs_thousands":14334},{"month":"2004-07","jobs_thousands":14331},{"month":"2004-08","jobs_thousands":14345},{"month":"2004-09","jobs_thousands":14332},{"month":"2004-10","jobs_thousands":14332},{"month":"2004-11","jobs_thousands":14306},{"month":"2004-12","jobs_thousands":14285},{"month":"2005-01","jobs_thousands":14257},{"month":"2005-02","jobs_thousands":14272},{"month":"2005-03","jobs_thousands":14268},{"month":"2005-04","jobs_thousands":14249},{"month":"2005-05","jobs_thousands":14255},{"month":"2005-06","jobs_thousands":14227},{"month":"2005-07","jobs_thousands":14225},{"month":"2005-08","jobs_thousands":14200},{"month":"2005-09","jobs_thousands":14173},{"month":"2005-10","jobs_thousands":14189},{"month":"2005-11","jobs_thousands":14184},{"month":"2005-12","jobs_thousands":14189},{"month":"2006-01","jobs_thousands":14208},{"month":"2006-02","jobs_thousands":14208},{"month":"2006-03","jobs_thousands":14210},{"month":"2006-04","jobs_thousands":14223},{"month":"2006-05","jobs_thousands":14200},{"month":"2006-06","jobs_thousands":14210},{"month":"2006-07","jobs_thousands":14185},{"month":"2006-08","jobs_thousands":14154},{"month":"2006-09","jobs_thousands":14120},{"month":"2006-10","jobs_thousands":14068},{"month":"2006-11","jobs_thousands":14034},{"month":"2006-12","jobs_thousands":14009},{"month":"2007-01","jobs_thousands":14004},{"month":"2007-02","jobs_thousands":13993},{"month":"2007-03","jobs_thousands":13964},{"month":"2007-04","jobs_thousands":13939},{"month":"2007-05","jobs_thousands":13922},{"month":"2007-06","jobs_thousands":13903},{"month":"2007-07","jobs_thousands":13881},{"month":"2007-08","jobs_thousands":13821},{"month":"2007-09","jobs_thousands":13784},{"month":"2007-10","jobs_thousands":13756},{"month":"2007-11","jobs_thousands":13751},{"month":"2007-12","jobs_thousands":13739},{"month":"2008-01","jobs_thousands":13717},{"month":"2008-02","jobs_thousands":13690},{"month":"2008-03","jobs_thousands":13650},{"month":"2008-04","jobs_thousands":13589},{"month":"2008-05","jobs_thousands":13555},{"month":"2008-06","jobs_thousands":13494},{"month":"2008-07","jobs_thousands":13419},{"month":"2008-08","jobs_thousands":13348},{"month":"2008-09","jobs_thousands":13267},{"month":"2008-10","jobs_thousands":13138},{"month":"2008-11","jobs_thousands":13026},{"month":"2008-12","jobs_thousands":12842},{"month":"2009-01","jobs_thousands":12552},{"month":"2009-02","jobs_thousands":12371},{"month":"2009-03","jobs_thousands":12196},{"month":"2009-04","jobs_thousands":12017},{"month":"2009-05","jobs_thousands":11850},{"month":"2009-06","jobs_thousands":11713},{"month":"2009-07","jobs_thousands":11654},{"month":"2009-08","jobs_thousands":11612},{"month":"2009-09","jobs_thousands":11580},{"month":"2009-10","jobs_thousands":11527},{"month":"2009-11","jobs_thousands":11498},{"month":"2009-12","jobs_thousands":11465},{"month":"2010-01","jobs_thousands":11447},{"month":"2010-02","jobs_thousands":11439},{"month":"2010-03","jobs_thousands":11439},{"month":"2010-04","jobs_thousands":11475},{"month":"2010-05","jobs_thousands":11511},{"month":"2010-06","jobs_thousands":11529},{"month":"2010-07","jobs_thousands":11546},{"month":"2010-08","jobs_thousands":11538},{"month":"2010-09","jobs_thousands":11549},{"month":"2010-10","jobs_thousands":11548},{"month":"2010-11","jobs_thousands":11571},{"month":"2010-12","jobs_thousands":11579},{"month":"2011-01","jobs_thousands":11606},{"month":"2011-02","jobs_thousands":11637},{"month":"2011-03","jobs_thousands":11659},{"month":"2011-04","jobs_thousands":11689},{"month":"2011-05","jobs_thousands":11697},{"month":"2011-06","jobs_thousands":11710},{"month":"2011-07","jobs_thousands":11729},{"month":"2011-08","jobs_thousands":11748},{"month":"2011-09","jobs_thousands":11752},{"month":"2011-10","jobs_thousands":11762},{"month":"2011-11","jobs_thousands":11753},{"month":"2011-12","jobs_thousands":11783},{"month":"2012-01","jobs_thousands":11820},{"month":"2012-02","jobs_thousands":11841},{"month":"2012-03","jobs_thousands":11880},{"month":"2012-04","jobs_thousands":11897},{"month":"2012-05","jobs_thousands":11908},{"month":"2012-06","jobs_thousands":11918},{"month":"2012-07","jobs_thousands":11944},{"month":"2012-08","jobs_thousands":11940},{"month":"2012-09","jobs_thousands":11934},{"month":"2012-10","jobs_thousands":11941},{"month":"2012-11","jobs_thousands":11930},{"month":"2012-12","jobs_thousands":11939},{"month":"2013-01","jobs_thousands":11962},{"month":"2013-02","jobs_thousands":11974},{"month":"2013-03","jobs_thousands":11977},{"month":"2013-04","jobs_thousands":11978},{"month":"2013-05","jobs_thousands":11978},{"month":"2013-06","jobs_thousands":11982},{"month":"2013-07","jobs_thousands":11962},{"month":"2013-08","jobs_thousands":11992},{"month":"2013-09","jobs_thousands":12010},{"month":"2013-10","jobs_thousands":12033},{"month":"2013-11","jobs_thousands":12054},{"month":"2013-12","jobs_thousands":12060},{"month":"2014-01","jobs_thousands":12058},{"month":"2014-02","jobs_thousands":12084},{"month":"2014-03","jobs_thousands":12096},{"month":"2014-04","jobs_thousands":12109},{"month":"2014-05","jobs_thousands":12120},{"month":"2014-06","jobs_thousands":12146},{"month":"2014-07","jobs_thousands":12165},{"month":"2014-08","jobs_thousands":12182},{"month":"2014-09","jobs_thousands":12201},{"month":"2014-10","jobs_thousands":12233},{"month":"2014-11","jobs_thousands":12260},{"month":"2014-12","jobs_thousands":12266},{"month":"2015-01","jobs_thousands":12265},{"month":"2015-02","jobs_thousands":12275},{"month":"2015-03","jobs_thousands":12286},{"month":"2015-04","jobs_thousands":12291},{"month":"2015-05","jobs_thousands":12306},{"month":"2015-06","jobs_thousands":12307},{"month":"2015-07","jobs_thousands":12323},{"month":"2015-08","jobs_thousands":12318},{"month":"2015-09","jobs_thousands":12326},{"month":"2015-10","jobs_thousands":12334},{"month":"2015-11","jobs_thousands":12329},{"month":"2015-12","jobs_thousands":12333},{"month":"2016-01","jobs_thousands":12354},{"month":"2016-02","jobs_thousands":12337},{"month":"2016-03","jobs_thousands":12313},{"month":"2016-04","jobs_thousands":12325},{"month":"2016-05","jobs_thousands":12303},{"month":"2016-06","jobs_thousands":12321},{"month":"2016-07","jobs_thousands":12342},{"month":"2016-08","jobs_thousands":12319},{"month":"2016-09","jobs_thousands":12317},{"month":"2016-10","jobs_thousands":12316},{"month":"2016-11","jobs_thousands":12311},{"month":"2016-12","jobs_thousands":12324},{"month":"2017-01","jobs_thousands":12334},{"month":"2017-02","jobs_thousands":12350},{"month":"2017-03","jobs_thousands":12361},{"month":"2017-04","jobs_thousands":12367},{"month":"2017-05","jobs_thousands":12377},{"month":"2017-06","jobs_thousands":12390},{"month":"2017-07","jobs_thousands":12390},{"month":"2017-08","jobs_thousands":12435},{"month":"2017-09","jobs_thousands":12443},{"month":"2017-10","jobs_thousands":12457},{"month":"2017-11","jobs_thousands":12472},{"month":"2017-12","jobs_thousands":12501},{"month":"2018-01","jobs_thousands":12527},{"month":"2018-02","jobs_thousands":12551},{"month":"2018-03","jobs_thousands":12576},{"month":"2018-04","jobs_thousands":12595},{"month":"2018-05","jobs_thousands":12623},{"month":"2018-06","jobs_thousands":12656},{"month":"2018-07","jobs_thousands":12676},{"month":"2018-08","jobs_thousands":12688},{"month":"2018-09","jobs_thousands":12710},{"month":"2018-10","jobs_thousands":12731},{"month":"2018-11","jobs_thousands":12741},{"month":"2018-12","jobs_thousands":12761},{"month":"2019-01","jobs_thousands":12790},{"month":"2019-02","jobs_thousands":12782},{"month":"2019-03","jobs_thousands":12788},{"month":"2019-04","jobs_thousands":12785},{"month":"2019-05","jobs_thousands":12778},{"month":"2019-06","jobs_thousands":12787},{"month":"2019-07","jobs_thousands":12790},{"month":"2019-08","jobs_thousands":12789},{"month":"2019-09","jobs_thousands":12787},{"month":"2019-10","jobs_thousands":12733},{"month":"2019-11","jobs_thousands":12777},{"month":"2019-12","jobs_thousands":12760},{"month":"2020-01","jobs_thousands":12745},{"month":"2020-02","jobs_thousands":12743},{"month":"2020-03","jobs_thousands":12684},{"month":"2020-04","jobs_thousands":11382},{"month":"2020-05","jobs_thousands":11610},{"month":"2020-06","jobs_thousands":11950},{"month":"2020-07","jobs_thousands":11973},{"month":"2020-08","jobs_thousands":11999},{"month":"2020-09","jobs_thousands":12057},{"month":"2020-10","jobs_thousands":12086},{"month":"2020-11","jobs_thousands":12118},{"month":"2020-12","jobs_thousands":12153},{"month":"2021-01","jobs_thousands":12142},{"month":"2021-02","jobs_thousands":12172},{"month":"2021-03","jobs_thousands":12229},{"month":"2021-04","jobs_thousands":12193},{"month":"2021-05","jobs_thousands":12216},{"month":"2021-06","jobs_thousands":12247},{"month":"2021-07","jobs_thousands":12305},{"month":"2021-08","jobs_thousands":12353},{"month":"2021-09","jobs_thousands":12393},{"month":"2021-10","jobs_thousands":12453},{"month":"2021-11","jobs_thousands":12498},{"month":"2021-12","jobs_thousands":12537},{"month":"2022-01","jobs_thousands":12564},{"month":"2022-02","jobs_thousands":12601},{"month":"2022-03","jobs_thousands":12674},{"month":"2022-04","jobs_thousands":12726},{"month":"2022-05","jobs_thousands":12735},{"month":"2022-06","jobs_thousands":12767},{"month":"2022-07","jobs_thousands":12800},{"month":"2022-08","jobs_thousands":12832},{"month":"2022-09","jobs_thousands":12849},{"month":"2022-10","jobs_thousands":12883},{"month":"2022-11","jobs_thousands":12896},{"month":"2022-12","jobs_thousands":12895},{"month":"2023-01","jobs_thousands":12903},{"month":"2023-02","jobs_thousands":12898},{"month":"2023-03","jobs_thousands":12888},{"month":"2023-04","jobs_thousands":12884},{"month":"2023-05","jobs_thousands":12869},{"month":"2023-06","jobs_thousands":12875},{"month":"2023-07","jobs_thousands":12862},{"month":"2023-08","jobs_thousands":12861},{"month":"2023-09","jobs_thousands":12872},{"month":"2023-10","jobs_thousands":12837},{"month":"2023-11","jobs_thousands":12859},{"month":"2023-12","jobs_thousands":12872},{"month":"2024-01","jobs_thousands":12875},{"month":"2024-02","jobs_thousands":12852},{"month":"2024-03","jobs_thousands":12836},{"month":"2024-04","jobs_thousands":12833},{"month":"2024-05","jobs_thousands":12825},{"month":"2024-06","jobs_thousands":12814},{"month":"2024-07","jobs_thousands":12806},{"month":"2024-08","jobs_thousands":12772},{"month":"2024-09","jobs_thousands":12758},{"month":"2024-10","jobs_thousands":12697},{"month":"2024-11","jobs_thousands":12711},{"month":"2024-12","jobs_thousands":12693},{"month":"2025-01","jobs_thousands":12673},{"month":"2025-02","jobs_thousands":12671},{"month":"2025-03","jobs_thousands":12666},{"month":"2025-04","jobs_thousands":12662},{"month":"2025-05","jobs_thousands":12651},{"month":"2025-06","jobs_thousands":12636},{"month":"2025-07","jobs_thousands":12625},{"month":"2025-08","jobs_thousands":12615},{"month":"2025-09","jobs_thousands":12612},{"month":"2025-10","jobs_thousands":12603},{"month":"2025-11","jobs_thousands":12593},{"month":"2025-12","jobs_thousands":12580},{"month":"2026-01","jobs_thousands":12582},{"month":"2026-02","jobs_thousands":12583},{"month":"2026-03","jobs_thousands":12598},{"month":"2026-04","jobs_thousands":12597},{"month":"2026-05","jobs_thousands":12595},{"month":"2026-06","jobs_thousands":12608},{"month":"2026-07","jobs_thousands":12628},{"month":"2026-08","jobs_thousands":12649},{"month":"2026-09","jobs_thousands":12664},{"month":"2026-10","jobs_thousands":12684},{"month":"2026-11","jobs_thousands":12697}],"milestones":[{"id":"scotus","date":"2026-02-20","event":"Supreme Court rules 6\u20133 that IEEPA does not authorize tariffs (Learning Resources v. Trump)","value":null,"source":"https://www.dlapiper.com/en/insights/publications/2026/02/us-supreme-court-holds-ieepa-does-not-authorize-tariffs"},{"id":"s122","date":"2026-02-24","event":"Temporary 10% global tariff under Section 122 takes effect (150-day limit)","value":10,"source":"https://www.dwt.com/insights/2026/02/trump-temp-global-tariff-after-scotus-ieepa-ruling"},{"id":"wto_mc14","date":"2026-03","event":"WTO ministerial in Yaound\u00e9 ends without restoring the Appellate Body","value":null,"source":"https://www.weforum.org/stories/2026/04/mc14-yaounde-wto-trade/"},{"id":"yale_apr","date":"2026-04-02","event":"Yale Budget Lab: average effective tariff rate 11.0%, highest since 1943 outside 2025","value":11.0,"source":"https://budgetlab.yale.edu/research/state-us-tariffs-april-2-2026"},{"id":"s122_end","date":"2026-07-24","event":"Section 122 tariff expires; Section 301 tariffs on about 60 countries replace it (e.g. 12.5% on China, Vietnam, Thailand)","value":12.5,"source":"https://www.everycrsreport.com/reports/R49481.html"},{"id":"ieepa_paid","date":"2026-08-05","event":"IEEPA duties paid by importers, to be refunded","value":166,"source":"https://www.upi.com/Top_News/US/2026/08/05/Trump-administration-refunds-100B-in-liberation-day-tariffs/9191785942419/"},{"id":"refunded","date":"2026-08-05","event":"IEEPA refunds the administration said it had made","value":100,"source":"https://www.upi.com/Top_News/US/2026/08/05/Trump-administration-refunds-100B-in-liberation-day-tariffs/9191785942419/"},{"id":"gas","date":"2026-09","event":"Gasoline prices up 34.2% over the year, after the Iran war disrupted the Strait of Hormuz","value":34.2,"source":"https://www.bls.gov/opub/ted/2026/prices-for-gasoline-increased-34-2-percent-over-the-year-ended-september-2026.htm"}],"pipeline_stats":[{"id":"announced","label":"Announced US manufacturing investment since 2025 (private tracker)","value":2100,"unit":"$ billions","as_of":"2026-12-08","source":"https://www.industrialsage.com/us-manufacturing-investment-tracker/"},{"id":"jobs_2025","label":"Manufacturing jobs announced through reshoring and foreign investment in 2025","value":247000,"unit":"jobs","as_of":"2026-10-23","source":"https://www.manufacturingdive.com/news/reshoring-foreign-direct-investment-247k-jobs-2025-report-reshoring-initiative/873070/"},{"id":"jobs_2026","label":"Projected announced jobs for 2026","value":309000,"unit":"jobs","as_of":"2026-10-23","source":"https://www.mhlnews.com/global-supply-chain/news/55414836/reshoring-to-grow-25-in-2026"},{"id":"confirmed","label":"Conditional 2025 announcements confirmed by mid-2026","value":14,"unit":"of 64","as_of":"2026-10-23","source":"https://reshorenow.org/content/pdf/2025_Reshoring_Initiative_Annual_Report.pdf"},{"id":"canceled","label":"Clean-energy projects canceled, downsized or closed since January 2025","value":68.2,"unit":"$ billions","as_of":"2026-05","source":"https://e2.org/wp-content/uploads/2026/07/E2-Cancellation-Impact-Report-2026_final.pdf"}],"prices":[{"month":"2019-01","cpi_yoy_pct":1.49,"core_yoy_pct":2.18,"core_goods_yoy_pct":0.38},{"month":"2019-02","cpi_yoy_pct":1.52,"core_yoy_pct":2.14,"core_goods_yoy_pct":0.27},{"month":"2019-03","cpi_yoy_pct":1.88,"core_yoy_pct":2.07,"core_goods_yoy_pct":0.17},{"month":"2019-04","cpi_yoy_pct":2,"core_yoy_pct":2.09,"core_goods_yoy_pct":-0.07},{"month":"2019-05","cpi_yoy_pct":1.8,"core_yoy_pct":1.97,"core_goods_yoy_pct":-0.2},{"month":"2019-06","cpi_yoy_pct":1.67,"core_yoy_pct":2.07,"core_goods_yoy_pct":0.04},{"month":"2019-07","cpi_yoy_pct":1.83,"core_yoy_pct":2.17,"core_goods_yoy_pct":0.26},{"month":"2019-08","cpi_yoy_pct":1.74,"core_yoy_pct":2.32,"core_goods_yoy_pct":0.62},{"month":"2019-09","cpi_yoy_pct":1.68,"core_yoy_pct":2.33,"core_goods_yoy_pct":0.53},{"month":"2019-10","cpi_yoy_pct":1.73,"core_yoy_pct":2.34,"core_goods_yoy_pct":0.33},{"month":"2019-11","cpi_yoy_pct":2.09,"core_yoy_pct":2.35,"core_goods_yoy_pct":0.21},{"month":"2019-12","cpi_yoy_pct":2.32,"core_yoy_pct":2.29,"core_goods_yoy_pct":0.11},{"month":"2020-01","cpi_yoy_pct":2.6,"core_yoy_pct":2.28,"core_goods_yoy_pct":-0.33},{"month":"2020-02","cpi_yoy_pct":2.34,"core_yoy_pct":2.37,"core_goods_yoy_pct":-0.02},{"month":"2020-03","cpi_yoy_pct":1.49,"core_yoy_pct":2.1,"core_goods_yoy_pct":-0.17},{"month":"2020-04","cpi_yoy_pct":0.31,"core_yoy_pct":1.43,"core_goods_yoy_pct":-0.8},{"month":"2020-05","cpi_yoy_pct":0.2,"core_yoy_pct":1.22,"core_goods_yoy_pct":-1},{"month":"2020-06","cpi_yoy_pct":0.72,"core_yoy_pct":1.18,"core_goods_yoy_pct":-1.1},{"month":"2020-07","cpi_yoy_pct":1,"core_yoy_pct":1.56,"core_goods_yoy_pct":-0.58},{"month":"2020-08","cpi_yoy_pct":1.28,"core_yoy_pct":1.72,"core_goods_yoy_pct":0.32},{"month":"2020-09","cpi_yoy_pct":1.39,"core_yoy_pct":1.72,"core_goods_yoy_pct":1.06},{"month":"2020-10","cpi_yoy_pct":1.23,"core_yoy_pct":1.64,"core_goods_yoy_pct":1.31},{"month":"2020-11","cpi_yoy_pct":1.18,"core_yoy_pct":1.67,"core_goods_yoy_pct":1.48},{"month":"2020-12","cpi_yoy_pct":1.32,"core_yoy_pct":1.62,"core_goods_yoy_pct":1.62},{"month":"2021-01","cpi_yoy_pct":1.37,"core_yoy_pct":1.38,"core_goods_yoy_pct":1.69},{"month":"2021-02","cpi_yoy_pct":1.67,"core_yoy_pct":1.28,"core_goods_yoy_pct":1.31},{"month":"2021-03","cpi_yoy_pct":2.67,"core_yoy_pct":1.65,"core_goods_yoy_pct":1.69},{"month":"2021-04","cpi_yoy_pct":4.13,"core_yoy_pct":2.98,"core_goods_yoy_pct":4.43},{"month":"2021-05","cpi_yoy_pct":4.92,"core_yoy_pct":3.79,"core_goods_yoy_pct":6.5},{"month":"2021-06","cpi_yoy_pct":5.3,"core_yoy_pct":4.44,"core_goods_yoy_pct":8.58},{"month":"2021-07","cpi_yoy_pct":5.25,"core_yoy_pct":4.21,"core_goods_yoy_pct":8.31},{"month":"2021-08","cpi_yoy_pct":5.15,"core_yoy_pct":3.94,"core_goods_yoy_pct":7.52},{"month":"2021-09","cpi_yoy_pct":5.35,"core_yoy_pct":4,"core_goods_yoy_pct":7.25},{"month":"2021-10","cpi_yoy_pct":6.24,"core_yoy_pct":4.59,"core_goods_yoy_pct":8.47},{"month":"2021-11","cpi_yoy_pct":6.9,"core_yoy_pct":4.97,"core_goods_yoy_pct":9.47},{"month":"2021-12","cpi_yoy_pct":7.17,"core_yoy_pct":5.49,"core_goods_yoy_pct":10.74},{"month":"2022-01","cpi_yoy_pct":7.56,"core_yoy_pct":6.05,"core_goods_yoy_pct":11.8},{"month":"2022-02","cpi_yoy_pct":7.94,"core_yoy_pct":6.46,"core_goods_yoy_pct":12.5},{"month":"2022-03","cpi_yoy_pct":8.57,"core_yoy_pct":6.48,"core_goods_yoy_pct":11.83},{"month":"2022-04","cpi_yoy_pct":8.23,"core_yoy_pct":6.16,"core_goods_yoy_pct":9.76},{"month":"2022-05","cpi_yoy_pct":8.54,"core_yoy_pct":6.03,"core_goods_yoy_pct":8.48},{"month":"2022-06","cpi_yoy_pct":8.98,"core_yoy_pct":5.91,"core_goods_yoy_pct":7.07},{"month":"2022-07","cpi_yoy_pct":8.46,"core_yoy_pct":5.9,"core_goods_yoy_pct":6.84},{"month":"2022-08","cpi_yoy_pct":8.22,"core_yoy_pct":6.29,"core_goods_yoy_pct":6.92},{"month":"2022-09","cpi_yoy_pct":8.19,"core_yoy_pct":6.62,"core_goods_yoy_pct":6.62},{"month":"2022-10","cpi_yoy_pct":7.76,"core_yoy_pct":6.29,"core_goods_yoy_pct":5.13},{"month":"2022-11","cpi_yoy_pct":7.12,"core_yoy_pct":5.97,"core_goods_yoy_pct":3.72},{"month":"2022-12","cpi_yoy_pct":6.4,"core_yoy_pct":5.69,"core_goods_yoy_pct":2.13},{"month":"2023-01","cpi_yoy_pct":6.33,"core_yoy_pct":5.54,"core_goods_yoy_pct":1.29},{"month":"2023-02","cpi_yoy_pct":5.96,"core_yoy_pct":5.5,"core_goods_yoy_pct":0.89},{"month":"2023-03","cpi_yoy_pct":4.92,"core_yoy_pct":5.57,"core_goods_yoy_pct":1.48},{"month":"2023-04","cpi_yoy_pct":4.95,"core_yoy_pct":5.51,"core_goods_yoy_pct":2.04},{"month":"2023-05","cpi_yoy_pct":4.13,"core_yoy_pct":5.34,"core_goods_yoy_pct":2.05},{"month":"2023-06","cpi_yoy_pct":3.07,"core_yoy_pct":4.85,"core_goods_yoy_pct":1.39},{"month":"2023-07","cpi_yoy_pct":3.29,"core_yoy_pct":4.7,"core_goods_yoy_pct":0.93},{"month":"2023-08","cpi_yoy_pct":3.72,"core_yoy_pct":4.4,"core_goods_yoy_pct":0.42},{"month":"2023-09","cpi_yoy_pct":3.69,"core_yoy_pct":4.13,"core_goods_yoy_pct":-0.03},{"month":"2023-10","cpi_yoy_pct":3.25,"core_yoy_pct":4.03,"core_goods_yoy_pct":0.05},{"month":"2023-11","cpi_yoy_pct":3.13,"core_yoy_pct":4.02,"core_goods_yoy_pct":0.02},{"month":"2023-12","cpi_yoy_pct":3.32,"core_yoy_pct":3.92,"core_goods_yoy_pct":0.11},{"month":"2024-01","cpi_yoy_pct":3.09,"core_yoy_pct":3.86,"core_goods_yoy_pct":-0.33},{"month":"2024-02","cpi_yoy_pct":3.16,"core_yoy_pct":3.76,"core_goods_yoy_pct":-0.3},{"month":"2024-03","cpi_yoy_pct":3.49,"core_yoy_pct":3.82,"core_goods_yoy_pct":-0.59},{"month":"2024-04","cpi_yoy_pct":3.36,"core_yoy_pct":3.63,"core_goods_yoy_pct":-1.13},{"month":"2024-05","cpi_yoy_pct":3.24,"core_yoy_pct":3.39,"core_goods_yoy_pct":-1.72},{"month":"2024-06","cpi_yoy_pct":2.97,"core_yoy_pct":3.27,"core_goods_yoy_pct":-1.77},{"month":"2024-07","cpi_yoy_pct":2.94,"core_yoy_pct":3.23,"core_goods_yoy_pct":-1.67},{"month":"2024-08","cpi_yoy_pct":2.61,"core_yoy_pct":3.29,"core_goods_yoy_pct":-1.58},{"month":"2024-09","cpi_yoy_pct":2.43,"core_yoy_pct":3.28,"core_goods_yoy_pct":-1.16},{"month":"2024-10","cpi_yoy_pct":2.58,"core_yoy_pct":3.3,"core_goods_yoy_pct":-1.2},{"month":"2024-11","cpi_yoy_pct":2.72,"core_yoy_pct":3.29,"core_goods_yoy_pct":-0.74},{"month":"2024-12","cpi_yoy_pct":2.87,"core_yoy_pct":3.21,"core_goods_yoy_pct":-0.67},{"month":"2025-01","cpi_yoy_pct":2.99,"core_yoy_pct":3.28,"core_goods_yoy_pct":-0.08},{"month":"2025-02","cpi_yoy_pct":2.8,"core_yoy_pct":3.14,"core_goods_yoy_pct":-0.04},{"month":"2025-03","cpi_yoy_pct":2.38,"core_yoy_pct":2.81,"core_goods_yoy_pct":-0.03},{"month":"2025-04","cpi_yoy_pct":2.33,"core_yoy_pct":2.78,"core_goods_yoy_pct":0.16},{"month":"2025-05","cpi_yoy_pct":2.38,"core_yoy_pct":2.77,"core_goods_yoy_pct":0.26},{"month":"2025-06","cpi_yoy_pct":2.68,"core_yoy_pct":2.91,"core_goods_yoy_pct":0.63},{"month":"2025-07","cpi_yoy_pct":2.74,"core_yoy_pct":3.05,"core_goods_yoy_pct":1.09},{"month":"2025-08","cpi_yoy_pct":2.94,"core_yoy_pct":3.11,"core_goods_yoy_pct":1.48},{"month":"2025-09","cpi_yoy_pct":3.02,"core_yoy_pct":3.02,"core_goods_yoy_pct":1.54},{"month":"2025-10","cpi_yoy_pct":null,"core_yoy_pct":null,"core_goods_yoy_pct":null},{"month":"2025-11","cpi_yoy_pct":2.7,"core_yoy_pct":2.6,"core_goods_yoy_pct":1.37},{"month":"2025-12","cpi_yoy_pct":2.65,"core_yoy_pct":2.65,"core_goods_yoy_pct":1.41},{"month":"2026-01","cpi_yoy_pct":2.39,"core_yoy_pct":2.51,"core_goods_yoy_pct":1.14},{"month":"2026-02","cpi_yoy_pct":2.43,"core_yoy_pct":2.47,"core_goods_yoy_pct":1.02},{"month":"2026-03","cpi_yoy_pct":3.29,"core_yoy_pct":2.6,"core_goods_yoy_pct":1.2},{"month":"2026-04","cpi_yoy_pct":3.78,"core_yoy_pct":2.74,"core_goods_yoy_pct":1.14},{"month":"2026-05","cpi_yoy_pct":4.17,"core_yoy_pct":2.82,"core_goods_yoy_pct":1.07},{"month":"2026-06","cpi_yoy_pct":3.46,"core_yoy_pct":2.57,"core_goods_yoy_pct":0.79},{"month":"2026-07","cpi_yoy_pct":3.3,"core_yoy_pct":2.47,"core_goods_yoy_pct":0.78},{"month":"2026-08","cpi_yoy_pct":3.35,"core_yoy_pct":2.45,"core_goods_yoy_pct":0.66},{"month":"2026-09","cpi_yoy_pct":3.72,"core_yoy_pct":2.57,"core_goods_yoy_pct":0.71},{"month":"2026-10","cpi_yoy_pct":null,"core_yoy_pct":null,"core_goods_yoy_pct":null},{"month":"2026-11","cpi_yoy_pct":3.73,"core_yoy_pct":2.93,"core_goods_yoy_pct":0.7}],"projects":[{"id":"ti","company":"Texas Instruments","project":"SM1 chip fab","place":"Sherman, TX","sector":"Chips","investment_bn":null,"direct_jobs":3000,"start_year":2022,"production_year":2025,"status":"First fab producing since Dec 2025; 3,000 jobs is for the full site","status_kind":"open","source":"https://supplyics.com/insights/supply-chain/chips-act-mid-2026-fab-scorecard-intel-tsmc-samsung/"},{"id":"tsmc","company":"TSMC","project":"Arizona fab 2 (3nm)","place":"Phoenix, AZ","sector":"Chips","investment_bn":null,"direct_jobs":4500,"start_year":2022,"production_year":2027,"status":"Built; tools moving in; volume output Q3 2027. Jobs figure covers fabs 1 and 2","status_kind":"building","source":"https://www.manufacturingdive.com/news/tsmc-q4-full-year-2025-earnings-ai-taiwan/809775/"},{"id":"samsung","company":"Samsung","project":"Taylor fab 1","place":"Taylor, TX","sector":"Chips","investment_bn":null,"direct_jobs":null,"start_year":2022,"production_year":2027,"status":"Trial runs reported, not confirmed; mass production targeted 2027","status_kind":"building","source":"https://nexussemiconductor.com/insights/industry/every-major-semiconductor-fab-in-the-us-the-2026-state-by-state-guide/"},{"id":"hyundai","company":"Hyundai\u2013POSCO","project":"Electric-arc steel mill","place":"Ascension Parish, LA","sector":"Steel","investment_bn":5.8,"direct_jobs":1300,"start_year":2026,"production_year":2029,"status":"Broke ground Sept 4, 2026","status_kind":"building","source":"https://www.hyundaimotorgroup.com/en/news/hyundai-steel-celebrates-louisiana-eaf-steel-mill-project-launch-driving-growth-for-us-manufacturing"},{"id":"ibm","company":"IBM","project":"Quantum computer plant","place":"Poughkeepsie, NY","sector":"Quantum","investment_bn":2.51,"direct_jobs":200,"start_year":2026,"production_year":2029,"status":"Tax deal approved Sept 2026; occupancy planned end of 2029","status_kind":"planned","source":"https://www.wamc.org/news/2026-09-29/ibm-to-build-quantum-computing-facility-at-poughkeepsie-campus"},{"id":"micron","company":"Micron","project":"New York megafab (first of four)","place":"Clay, NY","sector":"Chips","investment_bn":null,"direct_jobs":null,"start_year":2026,"production_year":2030,"status":"Broke ground Jan 2026; first wafers 2030; 90,000 direct + indirect jobs claimed for all four fabs","status_kind":"building","source":"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000023/mu-20260903.htm"},{"id":"lilly_va","company":"Eli Lilly","project":"Drug plant","place":"Goochland, VA","sector":"Pharma","investment_bn":5.0,"direct_jobs":650,"start_year":2026,"production_year":2030,"status":"Broke ground Oct 2026","status_kind":"building","source":"https://www.12onyourside.com/2026/10/22/eli-lilly-breaks-ground-5-billion-goochland-manufacturing-facility/"},{"id":"intel","company":"Intel","project":"Ohio One fabs","place":"New Albany, OH","sector":"Chips","investment_bn":28.0,"direct_jobs":null,"start_year":2022,"production_year":2030,"status":"Delayed from 2025\u201326 to 2030\u201331","status_kind":"delayed","source":"https://www.manufacturingdive.com/news/10-factory-construction-projects-open-cancel-tsmc-intel-texas-instruments/753412/"},{"id":"lilly_pa","company":"Eli Lilly","project":"Obesity-drug plant","place":"Lehigh Valley, PA","sector":"Pharma","investment_bn":3.5,"direct_jobs":850,"start_year":2026,"production_year":2031,"status":"Broke ground Nov 2026","status_kind":"building","source":"https://www.prnewswire.com/news-releases/lilly-breaks-ground-in-pennsylvanias-lehigh-valley-on-a-3-5-billion-site-to-make-next-generation-obesity-medicines-the-latest-of-10-new-us-sites-since-2020--302938234.html"},{"id":"lilly_al","company":"Eli Lilly","project":"Drug-ingredient plant","place":"Huntsville, AL","sector":"Pharma","investment_bn":6.0,"direct_jobs":null,"start_year":2026,"production_year":2032,"status":"Announced Dec 2025; construction due to start 2026","status_kind":"planned","source":"https://investor.lilly.com/news-releases/news-release-details/lilly-build-6-billion-facility-manufacture-active-pharmaceutical"},{"id":"kore","company":"Kore Power","project":"Battery plant","place":"Arizona","sector":"Batteries","investment_bn":1.2,"direct_jobs":null,"start_year":null,"production_year":null,"status":"Canceled","status_kind":"canceled","source":"https://library.edf.org/AssetLink/456o2f783p21j62u1ia883gpt02i8qb0.pdf"},{"id":"ford","company":"Ford","project":"Electric van line","place":"Avon Lake, OH","sector":"Autos","investment_bn":1.5,"direct_jobs":null,"start_year":null,"production_year":null,"status":"Canceled","status_kind":"canceled","source":"https://library.edf.org/AssetLink/jy171cxu23ldb0pndcf2156084fx7c83.pdf"}],"tariff_rate":[{"quarter":"1959-01","customs_duties_bn":0.9,"goods_imports_bn":14.4,"effective_rate_pct":6.57},{"quarter":"1959-04","customs_duties_bn":1.0,"goods_imports_bn":15.5,"effective_rate_pct":6.93},{"quarter":"1959-07","customs_duties_bn":1.0,"goods_imports_bn":15.7,"effective_rate_pct":6.91},{"quarter":"1959-10","customs_duties_bn":1.0,"goods_imports_bn":15.4,"effective_rate_pct":6.97},{"quarter":"1960-01","customs_duties_bn":1.1,"goods_imports_bn":15.7,"effective_rate_pct":7.49},{"quarter":"1960-04","customs_duties_bn":1.0,"goods_imports_bn":15.8,"effective_rate_pct":6.82},{"quarter":"1960-07","customs_duties_bn":1.0,"goods_imports_bn":15.0,"effective_rate_pct":6.75},{"quarter":"1960-10","customs_duties_bn":0.9,"goods_imports_bn":14.2,"effective_rate_pct":6.94},{"quarter":"1961-01","customs_duties_bn":0.9,"goods_imports_bn":14.0,"effective_rate_pct":6.94},{"quarter":"1961-04","customs_duties_bn":0.9,"goods_imports_bn":14.2,"effective_rate_pct":6.71},{"quarter":"1961-07","customs_duties_bn":1.0,"goods_imports_bn":15.7,"effective_rate_pct":6.78},{"quarter":"1961-10","customs_duties_bn":1.1,"goods_imports_bn":16.1,"effective_rate_pct":6.94},{"quarter":"1962-01","customs_duties_bn":1.1,"goods_imports_bn":16.4,"effective_rate_pct":7.25},{"quarter":"1962-04","customs_duties_bn":1.2,"goods_imports_bn":16.9,"effective_rate_pct":7.16},{"quarter":"1962-07","customs_duties_bn":1.1,"goods_imports_bn":17.0,"effective_rate_pct":6.93},{"quarter":"1962-10","customs_duties_bn":1.2,"goods_imports_bn":17.0,"effective_rate_pct":7.16},{"quarter":"1963-01","customs_duties_bn":1.2,"goods_imports_bn":16.9,"effective_rate_pct":7.09},{"quarter":"1963-04","customs_duties_bn":1.2,"goods_imports_bn":17.5,"effective_rate_pct":6.99},{"quarter":"1963-07","customs_duties_bn":1.2,"goods_imports_bn":18.1,"effective_rate_pct":6.81},{"quarter":"1963-10","customs_duties_bn":1.2,"goods_imports_bn":18.2,"effective_rate_pct":6.83},{"quarter":"1964-01","customs_duties_bn":1.2,"goods_imports_bn":18.3,"effective_rate_pct":6.74},{"quarter":"1964-04","customs_duties_bn":1.2,"goods_imports_bn":19.0,"effective_rate_pct":6.75},{"quarter":"1964-07","customs_duties_bn":1.3,"goods_imports_bn":19.7,"effective_rate_pct":6.8},{"quarter":"1964-10","customs_duties_bn":1.4,"goods_imports_bn":20.4,"effective_rate_pct":6.89},{"quarter":"1965-01","customs_duties_bn":1.4,"goods_imports_bn":19.5,"effective_rate_pct":7.28},{"quarter":"1965-04","customs_duties_bn":1.6,"goods_imports_bn":22.4,"effective_rate_pct":7.24},{"quarter":"1965-07","customs_duties_bn":1.6,"goods_imports_bn":22.8,"effective_rate_pct":7.35},{"quarter":"1965-10","customs_duties_bn":1.7,"goods_imports_bn":24.1,"effective_rate_pct":7.14},{"quarter":"1966-01","customs_duties_bn":1.7,"goods_imports_bn":24.8,"effective_rate_pct":7.23},{"quarter":"1966-04","customs_duties_bn":1.8,"goods_imports_bn":25.6,"effective_rate_pct":7.37},{"quarter":"1966-07","customs_duties_bn":1.8,"goods_imports_bn":27.1,"effective_rate_pct":6.97},{"quarter":"1966-10","customs_duties_bn":1.9,"goods_imports_bn":27.7,"effective_rate_pct":6.86},{"quarter":"1967-01","customs_duties_bn":1.9,"goods_imports_bn":27.7,"effective_rate_pct":6.94},{"quarter":"1967-04","customs_duties_bn":1.8,"goods_imports_bn":26.7,"effective_rate_pct":7.06},{"quarter":"1967-07","customs_duties_bn":1.8,"goods_imports_bn":27.0,"effective_rate_pct":6.74},{"quarter":"1967-10","customs_duties_bn":2,"goods_imports_bn":29.5,"effective_rate_pct":6.77},{"quarter":"1968-01","customs_duties_bn":2.1,"goods_imports_bn":32.1,"effective_rate_pct":6.64},{"quarter":"1968-04","customs_duties_bn":2.2,"goods_imports_bn":33.1,"effective_rate_pct":6.7},{"quarter":"1968-07","customs_duties_bn":2.3,"goods_imports_bn":35.4,"effective_rate_pct":6.68},{"quarter":"1968-10","customs_duties_bn":2.3,"goods_imports_bn":35.1,"effective_rate_pct":6.6},{"quarter":"1969-01","customs_duties_bn":1.9,"goods_imports_bn":30.7,"effective_rate_pct":6.47},{"quarter":"1969-04","customs_duties_bn":2.6,"goods_imports_bn":39.1,"effective_rate_pct":6.65},{"quarter":"1969-07","customs_duties_bn":2.4,"goods_imports_bn":38.5,"effective_rate_pct":6.45},{"quarter":"1969-10","customs_duties_bn":2.4,"goods_imports_bn":38.8,"effective_rate_pct":6.19},{"quarter":"1970-01","customs_duties_bn":2.4,"goods_imports_bn":39.3,"effective_rate_pct":6.15},{"quarter":"1970-04","customs_duties_bn":2.4,"goods_imports_bn":40.0,"effective_rate_pct":6.05},{"quarter":"1970-07","customs_duties_bn":2.5,"goods_imports_bn":41.1,"effective_rate_pct":6.1},{"quarter":"1970-10","customs_duties_bn":2.5,"goods_imports_bn":42.8,"effective_rate_pct":6.02},{"quarter":"1971-01","customs_duties_bn":2.5,"goods_imports_bn":43.3,"effective_rate_pct":5.89},{"quarter":"1971-04","customs_duties_bn":2.7,"goods_imports_bn":47.4,"effective_rate_pct":5.71},{"quarter":"1971-07","customs_duties_bn":3.2,"goods_imports_bn":49.6,"effective_rate_pct":6.48},{"quarter":"1971-10","customs_duties_bn":3.9,"goods_imports_bn":45.7,"effective_rate_pct":8.67},{"quarter":"1972-01","customs_duties_bn":3.1,"goods_imports_bn":55.0,"effective_rate_pct":5.71},{"quarter":"1972-04","customs_duties_bn":2.8,"goods_imports_bn":54.0,"effective_rate_pct":5.18},{"quarter":"1972-07","customs_duties_bn":2.9,"goods_imports_bn":57.2,"effective_rate_pct":5.07},{"quarter":"1972-10","customs_duties_bn":3.1,"goods_imports_bn":61.2,"effective_rate_pct":5.12},{"quarter":"1973-01","customs_duties_bn":3.4,"goods_imports_bn":66.4,"effective_rate_pct":5.15},{"quarter":"1973-04","customs_duties_bn":3.2,"goods_imports_bn":70.0,"effective_rate_pct":4.71},{"quarter":"1973-07","customs_duties_bn":3.1,"goods_imports_bn":72.1,"effective_rate_pct":4.38},{"quarter":"1973-10","customs_duties_bn":3.2,"goods_imports_bn":78.7,"effective_rate_pct":4.08},{"quarter":"1974-01","customs_duties_bn":3.3,"goods_imports_bn":88.8,"effective_rate_pct":3.82},{"quarter":"1974-04","customs_duties_bn":3.5,"goods_imports_bn":106.3,"effective_rate_pct":3.35},{"quarter":"1974-07","customs_duties_bn":3.8,"goods_imports_bn":110.6,"effective_rate_pct":3.45},{"quarter":"1974-10","customs_duties_bn":3.8,"goods_imports_bn":112.2,"effective_rate_pct":3.43},{"quarter":"1975-01","customs_duties_bn":4.1,"goods_imports_bn":100.9,"effective_rate_pct":4.1},{"quarter":"1975-04","customs_duties_bn":5.1,"goods_imports_bn":92.2,"effective_rate_pct":5.61},{"quarter":"1975-07","customs_duties_bn":6.8,"goods_imports_bn":98.7,"effective_rate_pct":6.95},{"quarter":"1975-10","customs_duties_bn":7.2,"goods_imports_bn":104.0,"effective_rate_pct":7},{"quarter":"1976-01","customs_duties_bn":4.3,"goods_imports_bn":113.5,"effective_rate_pct":3.79},{"quarter":"1976-04","customs_duties_bn":4.5,"goods_imports_bn":121.3,"effective_rate_pct":3.76},{"quarter":"1976-07","customs_duties_bn":4.7,"goods_imports_bn":128.9,"effective_rate_pct":3.68},{"quarter":"1976-10","customs_duties_bn":4.6,"goods_imports_bn":134.7,"effective_rate_pct":3.43},{"quarter":"1977-01","customs_duties_bn":5.0,"goods_imports_bn":147.6,"effective_rate_pct":3.41},{"quarter":"1977-04","customs_duties_bn":5.3,"goods_imports_bn":153.1,"effective_rate_pct":3.47},{"quarter":"1977-07","customs_duties_bn":5.7,"goods_imports_bn":153.1,"effective_rate_pct":3.77},{"quarter":"1977-10","customs_duties_bn":5.5,"goods_imports_bn":156.5,"effective_rate_pct":3.52},{"quarter":"1978-01","customs_duties_bn":6.4,"goods_imports_bn":170.3,"effective_rate_pct":3.78},{"quarter":"1978-04","customs_duties_bn":7.1,"goods_imports_bn":175.1,"effective_rate_pct":4.05},{"quarter":"1978-07","customs_duties_bn":7.3,"goods_imports_bn":179.4,"effective_rate_pct":4.07},{"quarter":"1978-10","customs_duties_bn":7.5,"goods_imports_bn":184.7,"effective_rate_pct":4.09},{"quarter":"1979-01","customs_duties_bn":7.5,"goods_imports_bn":192.1,"effective_rate_pct":3.95},{"quarter":"1979-04","customs_duties_bn":7.5,"goods_imports_bn":204.0,"effective_rate_pct":3.72},{"quarter":"1979-07","customs_duties_bn":7.2,"goods_imports_bn":216.7,"effective_rate_pct":3.36},{"quarter":"1979-10","customs_duties_bn":7.3,"goods_imports_bn":238.1,"effective_rate_pct":3.09},{"quarter":"1980-01","customs_duties_bn":7.2,"goods_imports_bn":259.6,"effective_rate_pct":2.77},{"quarter":"1980-04","customs_duties_bn":6.9,"goods_imports_bn":248.4,"effective_rate_pct":2.78},{"quarter":"1980-07","customs_duties_bn":7.2,"goods_imports_bn":234.1,"effective_rate_pct":3.08},{"quarter":"1980-10","customs_duties_bn":7.3,"goods_imports_bn":252.0,"effective_rate_pct":2.9},{"quarter":"1981-01","customs_duties_bn":7.8,"goods_imports_bn":270.1,"effective_rate_pct":2.91},{"quarter":"1981-04","customs_duties_bn":8.3,"goods_imports_bn":271.7,"effective_rate_pct":3.07},{"quarter":"1981-07","customs_duties_bn":8.8,"goods_imports_bn":260.4,"effective_rate_pct":3.39},{"quarter":"1981-10","customs_duties_bn":9.3,"goods_imports_bn":268.8,"effective_rate_pct":3.47},{"quarter":"1982-01","customs_duties_bn":9.0,"goods_imports_bn":257.6,"effective_rate_pct":3.53},{"quarter":"1982-04","customs_duties_bn":8.7,"goods_imports_bn":245.8,"effective_rate_pct":3.54},{"quarter":"1982-07","customs_duties_bn":8.3,"goods_imports_bn":257.2,"effective_rate_pct":3.23},{"quarter":"1982-10","customs_duties_bn":8.3,"goods_imports_bn":241.4,"effective_rate_pct":3.46},{"quarter":"1983-01","customs_duties_bn":7.6,"goods_imports_bn":242.5,"effective_rate_pct":3.14},{"quarter":"1983-04","customs_duties_bn":8.9,"goods_imports_bn":262.7,"effective_rate_pct":3.42},{"quarter":"1983-07","customs_duties_bn":9.6,"goods_imports_bn":285.8,"effective_rate_pct":3.37},{"quarter":"1983-10","customs_duties_bn":10.1,"goods_imports_bn":299.5,"effective_rate_pct":3.38},{"quarter":"1984-01","customs_duties_bn":10.9,"goods_imports_bn":322.4,"effective_rate_pct":3.39},{"quarter":"1984-04","customs_duties_bn":12.1,"goods_imports_bn":337.9,"effective_rate_pct":3.59},{"quarter":"1984-07","customs_duties_bn":12.2,"goods_imports_bn":339.8,"effective_rate_pct":3.61},{"quarter":"1984-10","customs_duties_bn":12.2,"goods_imports_bn":345.0,"effective_rate_pct":3.56},{"quarter":"1985-01","customs_duties_bn":12.2,"goods_imports_bn":325.3,"effective_rate_pct":3.77},{"quarter":"1985-04","customs_duties_bn":11.6,"goods_imports_bn":344.4,"effective_rate_pct":3.4},{"quarter":"1985-07","customs_duties_bn":12.0,"goods_imports_bn":340.5,"effective_rate_pct":3.53},{"quarter":"1985-10","customs_duties_bn":12.6,"goods_imports_bn":362.8,"effective_rate_pct":3.49},{"quarter":"1986-01","customs_duties_bn":12.8,"goods_imports_bn":357.7,"effective_rate_pct":3.59},{"quarter":"1986-04","customs_duties_bn":13.4,"goods_imports_bn":365.1,"effective_rate_pct":3.68},{"quarter":"1986-07","customs_duties_bn":14.3,"goods_imports_bn":374.7,"effective_rate_pct":3.83},{"quarter":"1986-10","customs_duties_bn":14.1,"goods_imports_bn":382.4,"effective_rate_pct":3.7},{"quarter":"1987-01","customs_duties_bn":14.9,"goods_imports_bn":389.5,"effective_rate_pct":3.83},{"quarter":"1987-04","customs_duties_bn":15.8,"goods_imports_bn":409.0,"effective_rate_pct":3.88},{"quarter":"1987-07","customs_duties_bn":15.4,"goods_imports_bn":422.7,"effective_rate_pct":3.65},{"quarter":"1987-10","customs_duties_bn":15.9,"goods_imports_bn":437.6,"effective_rate_pct":3.64},{"quarter":"1988-01","customs_duties_bn":16.3,"goods_imports_bn":441.4,"effective_rate_pct":3.7},{"quarter":"1988-04","customs_duties_bn":16.1,"goods_imports_bn":445.6,"effective_rate_pct":3.62},{"quarter":"1988-07","customs_duties_bn":16.4,"goods_imports_bn":451.1,"effective_rate_pct":3.65},{"quarter":"1988-10","customs_duties_bn":16.7,"goods_imports_bn":470.2,"effective_rate_pct":3.56},{"quarter":"1989-01","customs_duties_bn":17.0,"goods_imports_bn":481.9,"effective_rate_pct":3.54},{"quarter":"1989-04","customs_duties_bn":17.5,"goods_imports_bn":490.7,"effective_rate_pct":3.57},{"quarter":"1989-07","customs_duties_bn":17.7,"goods_imports_bn":477.4,"effective_rate_pct":3.72},{"quarter":"1989-10","customs_duties_bn":17.6,"goods_imports_bn":489.0,"effective_rate_pct":3.6},{"quarter":"1990-01","customs_duties_bn":17.6,"goods_imports_bn":510.3,"effective_rate_pct":3.46},{"quarter":"1990-04","customs_duties_bn":17.8,"goods_imports_bn":495.8,"effective_rate_pct":3.59},{"quarter":"1990-07","customs_duties_bn":17.4,"goods_imports_bn":506.2,"effective_rate_pct":3.45},{"quarter":"1990-10","customs_duties_bn":17.0,"goods_imports_bn":519.8,"effective_rate_pct":3.27},{"quarter":"1991-01","customs_duties_bn":16.5,"goods_imports_bn":496.9,"effective_rate_pct":3.33},{"quarter":"1991-04","customs_duties_bn":16.1,"goods_imports_bn":491.0,"effective_rate_pct":3.29},{"quarter":"1991-07","customs_duties_bn":16.7,"goods_imports_bn":500.4,"effective_rate_pct":3.34},{"quarter":"1991-10","customs_duties_bn":17.9,"goods_imports_bn":514.4,"effective_rate_pct":3.48},{"quarter":"1992-01","customs_duties_bn":17.7,"goods_imports_bn":523.4,"effective_rate_pct":3.38},{"quarter":"1992-04","customs_duties_bn":17.9,"goods_imports_bn":537.8,"effective_rate_pct":3.34},{"quarter":"1992-07","customs_duties_bn":18.6,"goods_imports_bn":553.8,"effective_rate_pct":3.37},{"quarter":"1992-10","customs_duties_bn":18.9,"goods_imports_bn":564.4,"effective_rate_pct":3.36},{"quarter":"1993-01","customs_duties_bn":18.6,"goods_imports_bn":575.8,"effective_rate_pct":3.24},{"quarter":"1993-04","customs_duties_bn":20.2,"goods_imports_bn":590.1,"effective_rate_pct":3.42},{"quarter":"1993-07","customs_duties_bn":20.4,"goods_imports_bn":592.1,"effective_rate_pct":3.45},{"quarter":"1993-10","customs_duties_bn":19.9,"goods_imports_bn":612.9,"effective_rate_pct":3.25},{"quarter":"1994-01","customs_duties_bn":20.5,"goods_imports_bn":627.2,"effective_rate_pct":3.28},{"quarter":"1994-04","customs_duties_bn":21.2,"goods_imports_bn":662.0,"effective_rate_pct":3.21},{"quarter":"1994-07","customs_duties_bn":22.0,"goods_imports_bn":695.6,"effective_rate_pct":3.16},{"quarter":"1994-10","customs_duties_bn":21.9,"goods_imports_bn":722.3,"effective_rate_pct":3.03},{"quarter":"1995-01","customs_duties_bn":19.9,"goods_imports_bn":745.4,"effective_rate_pct":2.68},{"quarter":"1995-04","customs_duties_bn":19.9,"goods_imports_bn":764.2,"effective_rate_pct":2.61},{"quarter":"1995-07","customs_duties_bn":19.6,"goods_imports_bn":759.7,"effective_rate_pct":2.58},{"quarter":"1995-10","customs_duties_bn":19.6,"goods_imports_bn":760.3,"effective_rate_pct":2.59},{"quarter":"1996-01","customs_duties_bn":20.1,"goods_imports_bn":784.5,"effective_rate_pct":2.57},{"quarter":"1996-04","customs_duties_bn":19.3,"goods_imports_bn":798.3,"effective_rate_pct":2.43},{"quarter":"1996-07","customs_duties_bn":19.7,"goods_imports_bn":814.4,"effective_rate_pct":2.42},{"quarter":"1996-10","customs_duties_bn":17.6,"goods_imports_bn":832.4,"effective_rate_pct":2.12},{"quarter":"1997-01","customs_duties_bn":18.9,"goods_imports_bn":861.4,"effective_rate_pct":2.2},{"quarter":"1997-04","customs_duties_bn":20.4,"goods_imports_bn":871.9,"effective_rate_pct":2.34},{"quarter":"1997-07","customs_duties_bn":19.8,"goods_imports_bn":898.3,"effective_rate_pct":2.2},{"quarter":"1997-10","customs_duties_bn":19.2,"goods_imports_bn":910.8,"effective_rate_pct":2.11},{"quarter":"1998-01","customs_duties_bn":19.4,"goods_imports_bn":920.8,"effective_rate_pct":2.11},{"quarter":"1998-04","customs_duties_bn":19.5,"goods_imports_bn":926.8,"effective_rate_pct":2.11},{"quarter":"1998-07","customs_duties_bn":19.8,"goods_imports_bn":922.4,"effective_rate_pct":2.15},{"quarter":"1998-10","customs_duties_bn":19.5,"goods_imports_bn":952.8,"effective_rate_pct":2.05},{"quarter":"1999-01","customs_duties_bn":18.2,"goods_imports_bn":978.9,"effective_rate_pct":1.86},{"quarter":"1999-04","customs_duties_bn":17.8,"goods_imports_bn":1024.0,"effective_rate_pct":1.74},{"quarter":"1999-07","customs_duties_bn":19.7,"goods_imports_bn":1077.2,"effective_rate_pct":1.83},{"quarter":"1999-10","customs_duties_bn":20.9,"goods_imports_bn":1124.6,"effective_rate_pct":1.86},{"quarter":"2000-01","customs_duties_bn":19.9,"goods_imports_bn":1193.6,"effective_rate_pct":1.67},{"quarter":"2000-04","customs_duties_bn":21.9,"goods_imports_bn":1232.2,"effective_rate_pct":1.78},{"quarter":"2000-07","customs_duties_bn":21.5,"goods_imports_bn":1285.0,"effective_rate_pct":1.68},{"quarter":"2000-10","customs_duties_bn":21.0,"goods_imports_bn":1293.6,"effective_rate_pct":1.62},{"quarter":"2001-01","customs_duties_bn":21.8,"goods_imports_bn":1265.8,"effective_rate_pct":1.73},{"quarter":"2001-04","customs_duties_bn":20.5,"goods_imports_bn":1188.6,"effective_rate_pct":1.73},{"quarter":"2001-07","customs_duties_bn":19.9,"goods_imports_bn":1144.4,"effective_rate_pct":1.74},{"quarter":"2001-10","customs_duties_bn":20.1,"goods_imports_bn":1105.8,"effective_rate_pct":1.83},{"quarter":"2002-01","customs_duties_bn":18.8,"goods_imports_bn":1121.5,"effective_rate_pct":1.68},{"quarter":"2002-04","customs_duties_bn":19.8,"goods_imports_bn":1197.3,"effective_rate_pct":1.65},{"quarter":"2002-07","customs_duties_bn":20.5,"goods_imports_bn":1226.3,"effective_rate_pct":1.68},{"quarter":"2002-10","customs_duties_bn":20.5,"goods_imports_bn":1250.0,"effective_rate_pct":1.64},{"quarter":"2003-01","customs_duties_bn":21.6,"goods_imports_bn":1279.7,"effective_rate_pct":1.69},{"quarter":"2003-04","customs_duties_bn":21.3,"goods_imports_bn":1281.9,"effective_rate_pct":1.66},{"quarter":"2003-07","customs_duties_bn":21.4,"goods_imports_bn":1293.0,"effective_rate_pct":1.66},{"quarter":"2003-10","customs_duties_bn":21.4,"goods_imports_bn":1341.4,"effective_rate_pct":1.6},{"quarter":"2004-01","customs_duties_bn":22.4,"goods_imports_bn":1414.5,"effective_rate_pct":1.59},{"quarter":"2004-04","customs_duties_bn":23.0,"goods_imports_bn":1495.9,"effective_rate_pct":1.54},{"quarter":"2004-07","customs_duties_bn":23.5,"goods_imports_bn":1533.0,"effective_rate_pct":1.53},{"quarter":"2004-10","customs_duties_bn":24.1,"goods_imports_bn":1610.8,"effective_rate_pct":1.5},{"quarter":"2005-01","customs_duties_bn":25.0,"goods_imports_bn":1642.3,"effective_rate_pct":1.52},{"quarter":"2005-04","customs_duties_bn":25.3,"goods_imports_bn":1687.4,"effective_rate_pct":1.5},{"quarter":"2005-07","customs_duties_bn":25.5,"goods_imports_bn":1733.0,"effective_rate_pct":1.47},{"quarter":"2005-10","customs_duties_bn":25.3,"goods_imports_bn":1828.1,"effective_rate_pct":1.39},{"quarter":"2006-01","customs_duties_bn":25.9,"goods_imports_bn":1857.6,"effective_rate_pct":1.4},{"quarter":"2006-04","customs_duties_bn":27.1,"goods_imports_bn":1899.9,"effective_rate_pct":1.43},{"quarter":"2006-07","customs_duties_bn":27.8,"goods_imports_bn":1944.0,"effective_rate_pct":1.43},{"quarter":"2006-10","customs_duties_bn":25.8,"goods_imports_bn":1900.9,"effective_rate_pct":1.36},{"quarter":"2007-01","customs_duties_bn":28.4,"goods_imports_bn":1938.1,"effective_rate_pct":1.47},{"quarter":"2007-04","customs_duties_bn":28.2,"goods_imports_bn":1980.1,"effective_rate_pct":1.43},{"quarter":"2007-07","customs_duties_bn":28.9,"goods_imports_bn":2015.0,"effective_rate_pct":1.44},{"quarter":"2007-10","customs_duties_bn":29.5,"goods_imports_bn":2077.5,"effective_rate_pct":1.42},{"quarter":"2008-01","customs_duties_bn":29.4,"goods_imports_bn":2165.4,"effective_rate_pct":1.36},{"quarter":"2008-04","customs_duties_bn":29.7,"goods_imports_bn":2258.7,"effective_rate_pct":1.32},{"quarter":"2008-07","customs_duties_bn":29.2,"goods_imports_bn":2274.7,"effective_rate_pct":1.29},{"quarter":"2008-10","customs_duties_bn":28.4,"goods_imports_bn":1895.8,"effective_rate_pct":1.5},{"quarter":"2009-01","customs_duties_bn":24.3,"goods_imports_bn":1522.9,"effective_rate_pct":1.6},{"quarter":"2009-04","customs_duties_bn":22.3,"goods_imports_bn":1473.6,"effective_rate_pct":1.52},{"quarter":"2009-07","customs_duties_bn":21.3,"goods_imports_bn":1606.5,"effective_rate_pct":1.33},{"quarter":"2009-10","customs_duties_bn":24.3,"goods_imports_bn":1749.3,"effective_rate_pct":1.39},{"quarter":"2010-01","customs_duties_bn":26.2,"goods_imports_bn":1838.0,"effective_rate_pct":1.43},{"quarter":"2010-04","customs_duties_bn":27.8,"goods_imports_bn":1925.7,"effective_rate_pct":1.45},{"quarter":"2010-07","customs_duties_bn":30.0,"goods_imports_bn":1982.3,"effective_rate_pct":1.51},{"quarter":"2010-10","customs_duties_bn":30.3,"goods_imports_bn":2042.0,"effective_rate_pct":1.48},{"quarter":"2011-01","customs_duties_bn":30.6,"goods_imports_bn":2159.8,"effective_rate_pct":1.42},{"quarter":"2011-04","customs_duties_bn":32.1,"goods_imports_bn":2231.4,"effective_rate_pct":1.44},{"quarter":"2011-07","customs_duties_bn":32.8,"goods_imports_bn":2249.9,"effective_rate_pct":1.46},{"quarter":"2011-10","customs_duties_bn":31.8,"goods_imports_bn":2283.2,"effective_rate_pct":1.39},{"quarter":"2012-01","customs_duties_bn":32.0,"goods_imports_bn":2319.4,"effective_rate_pct":1.38},{"quarter":"2012-04","customs_duties_bn":33.9,"goods_imports_bn":2304.2,"effective_rate_pct":1.47},{"quarter":"2012-07","customs_duties_bn":34.1,"goods_imports_bn":2273.1,"effective_rate_pct":1.5},{"quarter":"2012-10","customs_duties_bn":33.8,"goods_imports_bn":2276.2,"effective_rate_pct":1.49},{"quarter":"2013-01","customs_duties_bn":35.0,"goods_imports_bn":2289.1,"effective_rate_pct":1.53},{"quarter":"2013-04","customs_duties_bn":34.5,"goods_imports_bn":2290.1,"effective_rate_pct":1.51},{"quarter":"2013-07","customs_duties_bn":35.1,"goods_imports_bn":2295.5,"effective_rate_pct":1.53},{"quarter":"2013-10","customs_duties_bn":37.0,"goods_imports_bn":2300.6,"effective_rate_pct":1.61},{"quarter":"2014-01","customs_duties_bn":36.7,"goods_imports_bn":2360.7,"effective_rate_pct":1.56},{"quarter":"2014-04","customs_duties_bn":36.6,"goods_imports_bn":2405.6,"effective_rate_pct":1.52},{"quarter":"2014-07","customs_duties_bn":37.3,"goods_imports_bn":2392.7,"effective_rate_pct":1.56},{"quarter":"2014-10","customs_duties_bn":38.7,"goods_imports_bn":2398.1,"effective_rate_pct":1.61},{"quarter":"2015-01","customs_duties_bn":37.6,"goods_imports_bn":2330.0,"effective_rate_pct":1.61},{"quarter":"2015-04","customs_duties_bn":41.3,"goods_imports_bn":2309.0,"effective_rate_pct":1.79},{"quarter":"2015-07","customs_duties_bn":35.2,"goods_imports_bn":2290.9,"effective_rate_pct":1.54},{"quarter":"2015-10","customs_duties_bn":38.2,"goods_imports_bn":2228.2,"effective_rate_pct":1.72},{"quarter":"2016-01","customs_duties_bn":38.8,"goods_imports_bn":2179.7,"effective_rate_pct":1.78},{"quarter":"2016-04","customs_duties_bn":37.4,"goods_imports_bn":2193.6,"effective_rate_pct":1.71},{"quarter":"2016-07","customs_duties_bn":37.2,"goods_imports_bn":2224.6,"effective_rate_pct":1.67},{"quarter":"2016-10","customs_duties_bn":36.6,"goods_imports_bn":2276.7,"effective_rate_pct":1.61},{"quarter":"2017-01","customs_duties_bn":37.3,"goods_imports_bn":2332.9,"effective_rate_pct":1.6},{"quarter":"2017-04","customs_duties_bn":38.9,"goods_imports_bn":2347.5,"effective_rate_pct":1.66},{"quarter":"2017-07","customs_duties_bn":38.1,"goods_imports_bn":2338.4,"effective_rate_pct":1.63},{"quarter":"2017-10","customs_duties_bn":39.5,"goods_imports_bn":2460.6,"effective_rate_pct":1.61},{"quarter":"2018-01","customs_duties_bn":41.3,"goods_imports_bn":2526.6,"effective_rate_pct":1.64},{"quarter":"2018-04","customs_duties_bn":46.6,"goods_imports_bn":2538.0,"effective_rate_pct":1.84},{"quarter":"2018-07","customs_duties_bn":53.2,"goods_imports_bn":2584.7,"effective_rate_pct":2.06},{"quarter":"2018-10","customs_duties_bn":71.8,"goods_imports_bn":2586.7,"effective_rate_pct":2.78},{"quarter":"2019-01","customs_duties_bn":75.7,"goods_imports_bn":2533.7,"effective_rate_pct":2.99},{"quarter":"2019-04","customs_duties_bn":70.0,"goods_imports_bn":2561.0,"effective_rate_pct":2.73},{"quarter":"2019-07","customs_duties_bn":79.8,"goods_imports_bn":2519.0,"effective_rate_pct":3.17},{"quarter":"2019-10","customs_duties_bn":85.3,"goods_imports_bn":2452.9,"effective_rate_pct":3.48},{"quarter":"2020-01","customs_duties_bn":79.5,"goods_imports_bn":2372.8,"effective_rate_pct":3.35},{"quarter":"2020-04","customs_duties_bn":55.3,"goods_imports_bn":1938.5,"effective_rate_pct":2.86},{"quarter":"2020-07","customs_duties_bn":66.4,"goods_imports_bn":2360.4,"effective_rate_pct":2.81},{"quarter":"2020-10","customs_duties_bn":73.2,"goods_imports_bn":2548.4,"effective_rate_pct":2.87},{"quarter":"2021-01","customs_duties_bn":81.7,"goods_imports_bn":2665.5,"effective_rate_pct":3.07},{"quarter":"2021-04","customs_duties_bn":88.1,"goods_imports_bn":2796.6,"effective_rate_pct":3.15},{"quarter":"2021-07","customs_duties_bn":88.8,"goods_imports_bn":2846.7,"effective_rate_pct":3.12},{"quarter":"2021-10","customs_duties_bn":97.6,"goods_imports_bn":3057.5,"effective_rate_pct":3.19},{"quarter":"2022-01","customs_duties_bn":108.6,"goods_imports_bn":3232.5,"effective_rate_pct":3.36},{"quarter":"2022-04","customs_duties_bn":108.5,"goods_imports_bn":3369.4,"effective_rate_pct":3.22},{"quarter":"2022-07","customs_duties_bn":101.0,"goods_imports_bn":3253.1,"effective_rate_pct":3.11},{"quarter":"2022-10","customs_duties_bn":91.0,"goods_imports_bn":3177.7,"effective_rate_pct":2.87},{"quarter":"2023-01","customs_duties_bn":85.6,"goods_imports_bn":3105.7,"effective_rate_pct":2.76},{"quarter":"2023-04","customs_duties_bn":82.3,"goods_imports_bn":3044.8,"effective_rate_pct":2.7},{"quarter":"2023-07","customs_duties_bn":78.8,"goods_imports_bn":3096.9,"effective_rate_pct":2.55},{"quarter":"2023-10","customs_duties_bn":79.6,"goods_imports_bn":3125.8,"effective_rate_pct":2.55},{"quarter":"2024-01","customs_duties_bn":80.4,"goods_imports_bn":3144.3,"effective_rate_pct":2.56},{"quarter":"2024-04","customs_duties_bn":79.6,"goods_imports_bn":3252.6,"effective_rate_pct":2.45},{"quarter":"2024-07","customs_duties_bn":85.0,"goods_imports_bn":3344.0,"effective_rate_pct":2.54},{"quarter":"2024-10","customs_duties_bn":89.1,"goods_imports_bn":3321.7,"effective_rate_pct":2.68},{"quarter":"2025-01","customs_duties_bn":103.6,"goods_imports_bn":3638.6,"effective_rate_pct":2.85},{"quarter":"2025-04","customs_duties_bn":270.5,"goods_imports_bn":3265.2,"effective_rate_pct":8.29},{"quarter":"2025-07","customs_duties_bn":333.7,"goods_imports_bn":3238.3,"effective_rate_pct":10.31},{"quarter":"2025-10","customs_duties_bn":366.6,"goods_imports_bn":3243.8,"effective_rate_pct":11.3},{"quarter":"2026-01","customs_duties_bn":326.2,"goods_imports_bn":3439.8,"effective_rate_pct":9.48},{"quarter":"2026-04","customs_duties_bn":306.3,"goods_imports_bn":3727.8,"effective_rate_pct":8.22},{"quarter":"2026-07","customs_duties_bn":275.2,"goods_imports_bn":4011.6,"effective_rate_pct":6.86}],"trade_annual":[{"year":"2017","full_year_bn":-498,"jan_oct_bn":-409},{"year":"2018","full_year_bn":-557,"jan_oct_bn":-457},{"year":"2019","full_year_bn":-535,"jan_oct_bn":-457},{"year":"2020","full_year_bn":-637,"jan_oct_bn":-512},{"year":"2021","full_year_bn":-827,"jan_oct_bn":-669},{"year":"2022","full_year_bn":-903,"jan_oct_bn":-772},{"year":"2023","full_year_bn":-750,"jan_oct_bn":-624},{"year":"2024","full_year_bn":-885,"jan_oct_bn":-709},{"year":"2025","full_year_bn":-932,"jan_oct_bn":-792},{"year":"2026","full_year_bn":null,"jan_oct_bn":-782}],"trade_monthly":[{"month":"2017-01","balance_bn":-42},{"month":"2017-02","balance_bn":-38.4},{"month":"2017-03","balance_bn":-39.8},{"month":"2017-04","balance_bn":-42.8},{"month":"2017-05","balance_bn":-42.4},{"month":"2017-06","balance_bn":-41.1},{"month":"2017-07","balance_bn":-41.7},{"month":"2017-08","balance_bn":-39.8},{"month":"2017-09","balance_bn":-40},{"month":"2017-10","balance_bn":-41.3},{"month":"2017-11","balance_bn":-43.9},{"month":"2017-12","balance_bn":-44.8},{"month":"2018-01","balance_bn":-45.6},{"month":"2018-02","balance_bn":-47.1},{"month":"2018-03","balance_bn":-41.9},{"month":"2018-04","balance_bn":-44.7},{"month":"2018-05","balance_bn":-39.9},{"month":"2018-06","balance_bn":-43},{"month":"2018-07","balance_bn":-48},{"month":"2018-08","balance_bn":-47.8},{"month":"2018-09","balance_bn":-48.5},{"month":"2018-10","balance_bn":-50.4},{"month":"2018-11","balance_bn":-47.2},{"month":"2018-12","balance_bn":-53.1},{"month":"2019-01","balance_bn":-46.5},{"month":"2019-02","balance_bn":-45.5},{"month":"2019-03","balance_bn":-46.1},{"month":"2019-04","balance_bn":-47.9},{"month":"2019-05","balance_bn":-49.3},{"month":"2019-06","balance_bn":-46.8},{"month":"2019-07","balance_bn":-46.4},{"month":"2019-08","balance_bn":-46.6},{"month":"2019-09","balance_bn":-42.3},{"month":"2019-10","balance_bn":-39.4},{"month":"2019-11","balance_bn":-36.9},{"month":"2019-12","balance_bn":-41.7},{"month":"2020-01","balance_bn":-41.4},{"month":"2020-02","balance_bn":-37.5},{"month":"2020-03","balance_bn":-41.4},{"month":"2020-04","balance_bn":-51.7},{"month":"2020-05","balance_bn":-53.8},{"month":"2020-06","balance_bn":-48.9},{"month":"2020-07","balance_bn":-58.6},{"month":"2020-08","balance_bn":-61.5},{"month":"2020-09","balance_bn":-56.5},{"month":"2020-10","balance_bn":-60.6},{"month":"2020-11","balance_bn":-63.8},{"month":"2020-12","balance_bn":-61.4},{"month":"2021-01","balance_bn":-61.4},{"month":"2021-02","balance_bn":-64.1},{"month":"2021-03","balance_bn":-64.3},{"month":"2021-04","balance_bn":-63.8},{"month":"2021-05","balance_bn":-64.8},{"month":"2021-06","balance_bn":-70.1},{"month":"2021-07","balance_bn":-67.4},{"month":"2021-08","balance_bn":-72.4},{"month":"2021-09","balance_bn":-74.4},{"month":"2021-10","balance_bn":-66},{"month":"2021-11","balance_bn":-80.4},{"month":"2021-12","balance_bn":-77.9},{"month":"2022-01","balance_bn":-82.3},{"month":"2022-02","balance_bn":-82.1},{"month":"2022-03","balance_bn":-95.5},{"month":"2022-04","balance_bn":-80.4},{"month":"2022-05","balance_bn":-79.8},{"month":"2022-06","balance_bn":-77.5},{"month":"2022-07","balance_bn":-65.8},{"month":"2022-08","balance_bn":-66.5},{"month":"2022-09","balance_bn":-66.9},{"month":"2022-10","balance_bn":-75},{"month":"2022-11","balance_bn":-62.6},{"month":"2022-12","balance_bn":-68.4},{"month":"2023-01","balance_bn":-66.2},{"month":"2023-02","balance_bn":-65.9},{"month":"2023-03","balance_bn":-54.1},{"month":"2023-04","balance_bn":-69},{"month":"2023-05","balance_bn":-63},{"month":"2023-06","balance_bn":-62.4},{"month":"2023-07","balance_bn":-62.1},{"month":"2023-08","balance_bn":-58.1},{"month":"2023-09","balance_bn":-59.1},{"month":"2023-10","balance_bn":-64.2},{"month":"2023-11","balance_bn":-64.3},{"month":"2023-12","balance_bn":-61.3},{"month":"2024-01","balance_bn":-63.9},{"month":"2024-02","balance_bn":-63.3},{"month":"2024-03","balance_bn":-61.9},{"month":"2024-04","balance_bn":-70.9},{"month":"2024-05","balance_bn":-70.3},{"month":"2024-06","balance_bn":-71.3},{"month":"2024-07","balance_bn":-77},{"month":"2024-08","balance_bn":-71.2},{"month":"2024-09","balance_bn":-83.3},{"month":"2024-10","balance_bn":-75.8},{"month":"2024-11","balance_bn":-79.8},{"month":"2024-12","balance_bn":-96.8},{"month":"2025-01","balance_bn":-124.7},{"month":"2025-02","balance_bn":-117.1},{"month":"2025-03","balance_bn":-133},{"month":"2025-04","balance_bn":-60.3},{"month":"2025-05","balance_bn":-66.7},{"month":"2025-06","balance_bn":-58.7},{"month":"2025-07","balance_bn":-75.1},{"month":"2025-08","balance_bn":-59.6},{"month":"2025-09","balance_bn":-59.4},{"month":"2025-10","balance_bn":-37.4},{"month":"2025-11","balance_bn":-63.9},{"month":"2025-12","balance_bn":-76.1},{"month":"2026-01","balance_bn":-52.7},{"month":"2026-02","balance_bn":-52.5},{"month":"2026-03","balance_bn":-53.7},{"month":"2026-04","balance_bn":-56.2},{"month":"2026-05","balance_bn":-75.8},{"month":"2026-06","balance_bn":-71.9},{"month":"2026-07","balance_bn":-88.8},{"month":"2026-08","balance_bn":-105.3},{"month":"2026-09","balance_bn":-104.5},{"month":"2026-10","balance_bn":-120.3}],"video_claims":[{"id":"avg_tariff","claim":"US average tariff","value":3.4,"unit":"%","at":"5:52"},{"id":"china_share","claim":"China's share of US imports","value":15,"unit":"%","at":"10:13"},{"id":"china_share_2018","claim":"China's share of US imports in 2018","value":22,"unit":"%","at":"10:13"},{"id":"jobs_lost","claim":"Manufacturing jobs that left the US, 2000\u20132010","value":5,"unit":"million","at":"9:26"},{"id":"wto_judges","claim":"WTO appeals judges left by 2019","value":2,"unit":"judges","at":"4:50"}]};
+(function () {
+  const draws = [], ons = [];
+  window.dash = {
+    colors: ['var(--s0)', 'var(--s1)', 'var(--s2)'],
+    data: (id) => (window.__D[id] ? { status: 'ok', data: window.__D[id] } : { status: 'error', data: [] }),
+    draw: (name, fn) => draws.push([name, fn]),
+    onData: (fn) => ons.push(fn),
+  };
+  const run = () => {
+    ons.forEach((f) => f());
+    draws.forEach(([n, f]) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { f(el); } catch (e) { console.error(n, e); } }));
+  };
+  window.addEventListener('DOMContentLoaded', run);
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
+})();
+</script>
+</head>
+<body>
+<style>
+.tw { max-width: 980px; margin: 0 auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.tw-kicker { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 var(--cds-gap-xs); }
+.tw h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.12; margin: 0 0 var(--cds-gap-md); }
+.tw-dek { font-size: var(--cds-font-size-body); color: var(--color-fg-muted); line-height: 1.55; margin: 0 0 var(--cds-gap-lg); max-width: 70ch; }
+.tw-dek a, .tw-note a, .tw-tl a { color: inherit; }
+.tw-take { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; margin: 0 0 var(--cds-gap-xl); padding: var(--cds-pad-lg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.tw-take b, .tw p b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tw h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: var(--cds-gap-xl) 0 var(--cds-gap-sm); line-height: 1.25; }
+.tw h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); line-height: 1.35; }
+.tw p { line-height: 1.6; margin: 0 0 var(--cds-gap-md); max-width: 72ch; }
+.tw-score { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: var(--cds-gap-md); margin: 0 0 var(--cds-gap-lg); }
+.tw-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.tw-claim { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.tw-card p { font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-sm); }
+.tw-verdict { display: inline-flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 2px 10px 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.tw-verdict[data-v="ok"] { color: var(--color-ok); }
+.tw-verdict[data-v="warn"] { color: var(--color-warn); }
+.tw-verdict[data-v="bad"] { color: var(--color-bad); }
+.tw-chartcard { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); margin: 0 0 var(--cds-gap-md); }
+.tw-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); line-height: 1.45; }
+.tw-chart { position: relative; min-height: 280px; width: 100%; }
+.tw-chart.tw-tall { min-height: 340px; }
+.tw-chart svg { display: block; overflow: visible; }
+.tw-tick { font-size: 11px; fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.tw-lbl { font-size: 12px; fill: var(--color-fg); }
+.tw-lbl-muted { font-size: 11px; fill: var(--cds-text-secondary); }
+.tw-grid { stroke: var(--cds-chart-grid); stroke-width: 1; }
+.tw-base { stroke: var(--cds-chart-axis); stroke-width: 1; }
+.tw-ref { stroke: var(--cds-chart-reference); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.tw-mark { stroke: var(--cds-chart-reference); stroke-width: 1; stroke-dasharray: 2 3; }
+.tw-cross { stroke: var(--color-fg-muted); stroke-width: 1; }
+.tw-tip { position: absolute; pointer-events: none; z-index: 5; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45; min-width: 140px; white-space: nowrap; }
+.tw-tip-h { color: var(--cds-text-secondary); margin-bottom: 2px; }
+.tw-tip-r { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.tw-tip-r span:last-child { margin-left: auto; padding-left: 12px; font-weight: var(--cds-font-weight-medium); }
+.tw-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.tw-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin: 0 0 var(--cds-gap-sm); }
+.tw-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.tw-msg { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); padding: var(--cds-pad-md) 0; }
+.tw-tl { list-style: none; padding: 0; margin: 0 0 var(--cds-gap-lg); border-left: 2px solid var(--color-border-line); }
+.tw-tl li { position: relative; padding: 0 0 var(--cds-gap-md) var(--cds-pad-lg); line-height: 1.5; }
+.tw-tl li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-fg-muted); }
+.tw-tl time { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.tw-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.tw-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.55; }
+.tw details { margin: var(--cds-gap-xl) 0 var(--cds-gap-md); }
+.tw summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.tw details p, .tw details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tw-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); margin: 0 0 var(--cds-gap-md); }
+.tw-stat { font-family: var(--font-anthropic-serif); font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums lining-nums; margin: 0 0 var(--cds-gap-xs); white-space: nowrap; }
+.tw-stats .tw-card p { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; margin: 0; }
+.tw-tip.tw-wrap { white-space: normal; width: 280px; }
+.tw-tip.tw-wrap .tw-tip-r span:last-child { text-align: right; }
+.tw-chartcard .tw-note { margin: var(--cds-gap-sm) 0 0; }
+@media print { .tw-chartcard, .tw-card { break-inside: avoid; } }
+</style>
+
+<article class="tw" data-read lang="en">
+  <p class="tw-kicker">Follow-up · December 2026</p>
+  <h1 id="title">Tariffs, two years on: did “The REAL Reason the US Is Betting on Tariffs” hold up?</h1>
+  <p class="tw-dek">On January 8, 2025, Maxinomics argued that the WTO had left the US unable to defend its industries, that tariffs were coming back as America's main trade tool, and that they would not cause inflation. Here is what the data shows since then, through the latest releases (October 2026 trade, November 2026 prices and jobs). <a href="https://www.youtube.com/watch?v=5LJi6iFHqDc">Watch the original video</a>.</p>
+
+  <p class="tw-take" id="takeaway">The video was right that tariffs were coming: the effective US tariff rate went from <b data-draw="v" data-source="tariff_rate" data-field="effective_rate_pct" data-where="quarter=2024-10" data-fmt="pct">—</b> at the end of 2024 to a peak of <b data-draw="v" data-source="tariff_rate" data-field="effective_rate_pct" data-where="quarter=2025-10" data-fmt="pct">—</b>. But the trade deficit it set out to explain hasn't closed: January–October 2026 came to <b data-draw="v" data-source="trade_annual" data-field="jan_oct_bn" data-where="year=2026" data-fmt="bn">—</b>, against <b data-draw="v" data-source="trade_annual" data-field="jan_oct_bn" data-where="year=2025" data-fmt="bn">—</b> over the same months of 2025.</p>
+
+  <h2 id="scorecard">Scorecard: the video's claims against what happened</h2>
+  <div class="tw-score">
+    <div class="tw-card" id="card-tariffs" data-embeddable>
+      <p class="tw-claim">Video (5:52): the US average tariff is <span data-draw="v" data-source="video_claims" data-field="value" data-where="id=avg_tariff" data-fmt="pct">—</span>, near an all-time low, and tariffs are coming back</p>
+      <h3>Tariffs came back, hard</h3>
+      <p>Duties collected rose to <b data-draw="v" data-source="tariff_rate" data-field="effective_rate_pct" data-where="quarter=2025-10" data-fmt="pct">—</b> of goods imports in late 2025, the highest in decades. After the Supreme Court struck down the IEEPA tariffs, the rate eased to <b data-draw="v" data-source="tariff_rate" data-field="effective_rate_pct" data-where="quarter=2026-07" data-fmt="pct">—</b>.</p>
+      <span class="tw-verdict" data-v="ok"><span aria-hidden="true">✓</span>Played out</span>
+    </div>
+    <div class="tw-card" id="card-deficit" data-embeddable>
+      <p class="tw-claim">Video (0:00, 8:45): the trade balance should drift back toward zero; tariffs are the tool to push it there</p>
+      <h3>The deficit didn't shrink</h3>
+      <p>January–October deficit: <b data-draw="v" data-source="trade_annual" data-field="jan_oct_bn" data-where="year=2024" data-fmt="bn">—</b> in 2024, <b data-draw="v" data-source="trade_annual" data-field="jan_oct_bn" data-where="year=2025" data-fmt="bn">—</b> in 2025, <b data-draw="v" data-source="trade_annual" data-field="jan_oct_bn" data-where="year=2026" data-fmt="bn">—</b> in 2026. October 2026 alone was <b data-draw="v" data-source="trade_monthly" data-field="balance_bn" data-where="month=2026-10" data-fmt="bn">—</b>.</p>
+      <span class="tw-verdict" data-v="bad"><span aria-hidden="true">✕</span>Not so far</span>
+    </div>
+    <div class="tw-card" id="card-inflation" data-embeddable>
+      <p class="tw-claim">Video (9:42): “tariffs do not equal inflation”, since higher prices on some goods leave less to spend on others</p>
+      <h3>Goods prices did rise</h3>
+      <p>Core goods prices went from falling (<b data-draw="v" data-source="prices" data-field="core_goods_yoy_pct" data-where="month=2024-12" data-fmt="pctsigned">—</b> a year, Dec 2024) to rising (<b data-draw="v" data-source="prices" data-field="core_goods_yoy_pct" data-where="month=2025-09" data-fmt="pctsigned">—</b>, Sep 2025). Headline inflation is now <b data-draw="v" data-source="prices" data-field="cpi_yoy_pct" data-where="month=2026-11" data-fmt="pct">—</b>, but mostly because of an oil shock, not tariffs.</p>
+      <span class="tw-verdict" data-v="warn"><span aria-hidden="true">~</span>Partly wrong</span>
+    </div>
+    <div class="tw-card" id="card-china" data-embeddable>
+      <p class="tw-claim">Video (10:13): China is <span data-draw="v" data-source="video_claims" data-field="value" data-where="id=china_share" data-fmt="pct0">—</span> of US imports, down from <span data-draw="v" data-source="video_claims" data-field="value" data-where="id=china_share_2018" data-fmt="pct0">—</span> in 2018</p>
+      <h3>China's share fell by half again</h3>
+      <p>Over the 12 months to October 2026, China supplied <b data-draw="v" data-source="china_share" data-field="china_share_pct" data-where="month=2026-10" data-fmt="pct">—</b> of US goods imports. Much of that trade moved to Vietnam, Taiwan and Mexico instead of coming home.</p>
+      <span class="tw-verdict" data-v="ok"><span aria-hidden="true">✓</span>Played out</span>
+    </div>
+    <div class="tw-card" id="card-jobs" data-embeddable>
+      <p class="tw-claim">Video (9:26, 11:01): <span data-draw="v" data-source="video_claims" data-field="value" data-where="id=jobs_lost" data-fmt="num">—</span> million factory jobs left in 2000–2010; “no country has ever become great by consuming”</p>
+      <h3>No factory-jobs revival yet</h3>
+      <p>Manufacturing employment was <b data-draw="v" data-source="manufacturing" data-field="jobs_thousands" data-where="month=2025-01" data-fmt="int">—</b> thousand in January 2025, fell to <b data-draw="v" data-source="manufacturing" data-field="jobs_thousands" data-where="month=2025-12" data-fmt="int">—</b> thousand by December, and is <b data-draw="v" data-source="manufacturing" data-field="jobs_thousands" data-where="month=2026-11" data-fmt="int">—</b> thousand now: roughly back where it started.</p>
+      <span class="tw-verdict" data-v="warn"><span aria-hidden="true">~</span>Flat</span>
+    </div>
+    <div class="tw-card" id="card-wto" data-embeddable>
+      <p class="tw-claim">Video (4:35–5:21): the WTO appeals court was down to <span data-draw="v" data-source="video_claims" data-field="value" data-where="id=wto_judges" data-fmt="num">—</span> judges by 2019, and neither party revived it</p>
+      <h3>The WTO is still sidelined</h3>
+      <p>The March 2026 WTO ministerial in Yaoundé ended without restoring the Appellate Body, and the US kept negotiating bilateral deals instead. The video's core premise still stands.</p>
+      <span class="tw-verdict" data-v="ok"><span aria-hidden="true">✓</span>Still true</span>
+    </div>
+  </div>
+
+  <h2 id="sec-tariffs">1. Tariffs climbed to levels last seen in the 1940s, then eased</h2>
+  <p>The video's tariff chart showed rates in the low single digits. This chart measures the same idea from the national accounts: customs duties collected as a share of goods imports. It roughly quadrupled within a year of the video, then fell back after the Supreme Court ruled on February 20, 2026 that the emergency-powers (IEEPA) tariffs were unlawful. Temporary and replacement tariffs (Section 122, then Section 301) kept it well above the pre-2025 level.</p>
+  <div class="tw-chartcard" id="chart-tariff-card" data-embeddable>
+    <h3>Customs duties as a share of goods imports, 1959–2026</h3>
+    <p class="tw-sub">Quarterly, percent. Dashed lines mark when the video was posted and the Supreme Court's IEEPA ruling.</p>
+    <div class="tw-chart" id="chart-tariff" data-draw="tariff" data-source="tariff_rate"></div>
+  </div>
+
+  <h2 id="sec-deficit">2. The trade deficit didn't close</h2>
+  <p>The video opens with the trade balance diving below zero. Two years later the line hasn't come back. Importers rushed goods in ahead of tariffs in early 2025, imports dipped, and then the deficit widened again through 2026 as AI chips and servers poured in from Taiwan, Mexico and Vietnam.</p>
+  <div class="tw-chartcard" id="chart-trade-card" data-embeddable>
+    <h3>Monthly US trade balance, goods and services, 2017–2026</h3>
+    <p class="tw-sub">$ billions, seasonally adjusted. Below zero means the US bought more than it sold.</p>
+    <div class="tw-chart" id="chart-trade" data-draw="trade" data-source="trade_monthly"></div>
+  </div>
+
+  <h2 id="sec-china">3. Trade moved away from China, not back to the US</h2>
+  <p>This is where the video's story played out most clearly. China's share of US imports kept falling, to about half the 15% the video cited. But imports from Vietnam and Taiwan roughly doubled, and Mexico kept growing: much of the supply chain moved, rather than returning home.</p>
+  <div class="tw-two">
+    <div class="tw-chartcard" id="chart-china-card" data-embeddable>
+      <h3>China's share of US goods imports</h3>
+      <p class="tw-sub">Trailing 12 months, percent. Dashed line: the 15% figure quoted in the video.</p>
+      <div class="tw-chart" id="chart-china" data-draw="china" data-source="china_share video_claims"></div>
+    </div>
+    <div class="tw-chartcard" id="chart-country-card" data-embeddable>
+      <h3>US imports by country, January–October</h3>
+      <div class="tw-legend" aria-hidden="true">
+        <span><i class="tw-sw" data-sw="0"></i>2024</span>
+        <span><i class="tw-sw" data-sw="1"></i>2025</span>
+        <span><i class="tw-sw" data-sw="2"></i>2026</span>
+      </div>
+      <div class="tw-chart tw-tall" id="chart-country" data-draw="country" data-source="imports_by_country"></div>
+    </div>
+  </div>
+
+  <h2 id="sec-prices">4. Tariffs did reach prices, but oil did more damage</h2>
+  <p>The video argued that tariffs can't cause broad inflation. Core goods prices, the part of the index tariffs hit most directly, turned from falling to rising through 2025, and a Federal Reserve study estimated tariffs had raised core goods prices about 3% by early 2026. Headline inflation then jumped in spring 2026 for a different reason: the Iran war disrupted oil through the Strait of Hormuz, pushing gasoline up more than a third.</p>
+  <div class="tw-chartcard" id="chart-prices-card" data-embeddable>
+    <h3>Consumer price inflation, 2019–2026</h3>
+    <div class="tw-legend" aria-hidden="true">
+      <span><i class="tw-sw" data-sw="0"></i>All items</span>
+      <span><i class="tw-sw" data-sw="1"></i>Core (no food or energy)</span>
+      <span><i class="tw-sw" data-sw="2"></i>Core goods</span>
+    </div>
+    <p class="tw-sub">Percent change from a year earlier. October 2025 is missing because the government shutdown stopped data collection.</p>
+    <div class="tw-chart" id="chart-prices" data-draw="prices" data-source="prices"></div>
+  </div>
+
+  <h2 id="sec-jobs">5. Factory jobs: no reversal of the 2000s yet</h2>
+  <p>The video's case rests on bringing production back. Manufacturing employment kept sliding through 2025 and only began to tick up in mid-2026, helped by data-center and AI construction more than by tariffs. It remains millions below 2000.</p>
+  <div class="tw-chartcard" id="chart-jobs-card" data-embeddable>
+    <h3>Manufacturing employment, 2000–2026</h3>
+    <p class="tw-sub">Thousands of jobs, seasonally adjusted. Dashed line marks when the video was posted.</p>
+    <div class="tw-chart" id="chart-jobs" data-draw="jobs" data-source="manufacturing"></div>
+  </div>
+
+  <h2 id="sec-industries">6. Industry by industry: no 20% comeback anywhere</h2>
+  <p>The video's prisoner's-dilemma argument is about specific industries: once tariffs make it pay to produce at home, a whole sector should come back together. So far no industry has added anything close to 20% more jobs. The biggest gain is in transformers and switchgear, up <b data-draw="v" data-source="industry_change" data-field="jobs_change_pct" data-where="industry=Transformers%20%26%20switchgear" data-fmt="pctsigned">—</b>, driven by data-center and power-grid demand rather than tariffs; aerospace is up <b data-draw="v" data-source="industry_change" data-field="jobs_change_pct" data-where="industry=Aerospace" data-fmt="pctsigned">—</b>. The sectors tariffs protected most barely hired: iron and steel mill jobs are <b data-draw="v" data-source="industry_change" data-field="jobs_change_pct" data-where="industry=Iron%20%26%20steel%20mills" data-fmt="pctsigned">—</b> even though steel output rose <b data-draw="v" data-source="industry_change" data-field="output_change_pct" data-where="industry=Iron%20%26%20steel%20mills" data-fmt="pctsigned">—</b>, and semiconductor jobs are <b data-draw="v" data-source="industry_change" data-field="jobs_change_pct" data-where="industry=Semiconductors%20%26%20components" data-fmt="pctsigned">—</b> while chip output rose <b data-draw="v" data-source="industry_change" data-field="output_change_pct" data-where="industry=Semiconductors%20%26%20components" data-fmt="pctsigned">—</b>. New plants are highly automated, so output can come back without the jobs. Labor-heavy industries, where the dilemma fits best, kept leaving: apparel jobs are <b data-draw="v" data-source="industry_change" data-field="jobs_change_pct" data-where="industry=Apparel" data-fmt="pctsigned">—</b>.</p>
+  <div class="tw-chartcard" id="chart-industries-card" data-embeddable>
+    <h3>Change in jobs and output by industry since January 2025</h3>
+    <p class="tw-sub">Percent change from January 2025 to the latest month (jobs: October or November 2026; output: October 2026). Output appears where the Federal Reserve publishes an index for that industry. Dashed line: a 20% gain.</p>
+    <div class="tw-legend"><span><i class="tw-sw" data-sw="0"></i>Jobs</span><span><i class="tw-sw" data-sw="1"></i>Output</span></div>
+    <div class="tw-chart" id="chart-industries" data-draw="industries" data-source="industry_change"></div>
+  </div>
+
+  <h2 id="sec-pipeline">7. The pipeline: big promises, slow concrete</h2>
+  <p>The jobs could still come once new plants open, and companies have announced a lot. But an announcement isn't a building. Spending on factory construction, the step that turns pledges into plants, peaked at <b data-draw="v" data-source="factory_construction" data-field="spending_bn" data-where="month=2024-09" data-fmt="bn">—</b> a year in 2024, mostly chip and battery plants started under the 2022 CHIPS Act and Inflation Reduction Act. It has since fallen to <b data-draw="v" data-source="factory_construction" data-field="spending_bn" data-where="month=2026-10" data-fmt="bn">—</b>.</p>
+  <div class="tw-stats" id="pipeline-stats">
+    <div class="tw-card" data-embeddable id="stat-announced"><div class="tw-stat" data-draw="v" data-source="pipeline_stats" data-field="value" data-where="id=announced" data-fmt="tn">—</div><p>US manufacturing investment announced since January 2025, by a private tracker's count; much of it is multi-year pledges</p></div>
+    <div class="tw-card" data-embeddable id="stat-jobs_2025"><div class="tw-stat" data-draw="v" data-source="pipeline_stats" data-field="value" data-where="id=jobs_2025" data-fmt="int">—</div><p>Factory jobs announced through reshoring and foreign investment in 2025, about the same as in 2024</p></div>
+    <div class="tw-card" data-embeddable id="stat-confirmed"><div class="tw-stat" data-draw="v" data-source="pipeline_stats" data-field="value" data-where="id=confirmed" data-fmt="of64">—</div><p>Conditional 2025 announcements that had become confirmed projects by mid-2026</p></div>
+    <div class="tw-card" data-embeddable id="stat-canceled"><div class="tw-stat" data-draw="v" data-source="pipeline_stats" data-field="value" data-where="id=canceled" data-fmt="bn1">—</div><p>Clean-energy projects canceled, shrunk or closed since January 2025, many after the 2025 tax law cut their credits</p></div>
+  </div>
+  <div class="tw-chartcard" id="chart-construction-card" data-embeddable>
+    <h3>Spending on factory construction, 2014–2026</h3>
+    <p class="tw-sub">$ billions a year (seasonally adjusted annual rate), not adjusted for inflation. Census Bureau via FRED.</p>
+    <div class="tw-chart" id="chart-construction" data-draw="construction" data-source="factory_construction"></div>
+  </div>
+  <p>The plants now going up are slow to build and need few workers per dollar. Most won't produce until 2029–2032. IBM's quantum computer plant in Poughkeepsie, for example, is a $2.5B project that would add about 200 permanent jobs when it opens around 2029. The <b data-draw="projsum" data-what="count" data-source="projects">—</b> projects below that state a jobs figure promise <b data-draw="projsum" data-what="total" data-source="projects manufacturing">—</b> permanent jobs between them, about <b data-draw="projsum" data-what="share" data-source="projects manufacturing">—</b> of today's factory workforce. They matter for capacity and supply security more than for employment.</p>
+  <div class="tw-chartcard" id="chart-projects-card" data-embeddable>
+    <h3>When big announced plants are due to start producing</h3>
+    <p class="tw-sub">Each bar runs from construction start to planned first production; the faded part is still ahead. Right: permanent jobs the company says the plant will create. Hover a row for cost and status.</p>
+    <div class="tw-chart" id="chart-projects" data-draw="projects" data-source="projects"></div>
+  </div>
+  <p>Would these have gone to China otherwise? For chips, mostly not: leading-edge fabs were choosing between Taiwan, Korea and the US, export controls already ruled China out, and CHIPS Act grants started most of them before the 2025 tariffs. The drug plants are a clearer tariff story: Lilly announced its US build-out in 2025 as pharmaceutical tariffs were threatened, and that capacity would likely otherwise have gone to Ireland or Europe. The steel mill fits the video's logic best: Hyundai announced it in March 2025, weeks after the 25% steel tariff was restored, to supply its US car plants from inside the tariff wall.</p>
+
+  <h2 id="sec-timeline">What changed since the video</h2>
+  <ol class="tw-tl" id="timeline" data-draw="timeline" data-source="milestones"></ol>
+
+  <details id="notes">
+    <summary>How these numbers were made, and what to keep in mind</summary>
+    <ul>
+      <li>Trade, tariff, price and jobs figures come from FRED (Federal Reserve Bank of St. Louis), which republishes Census, BEA and BLS data. They were pulled on December 11, 2026 and include all revisions to that date, so annual totals can differ from first-print headlines (BEA first reported the 2025 deficit at $901.5B).</li>
+      <li>The tariff rate here is duties collected ÷ goods imports. The 3.4% in the video is a different measure (a simple average of tariff schedules), so compare the trend, not the levels. Refunds of IEEPA duties after the court ruling may be booked differently in these national-accounts figures than in Treasury's cash numbers.</li>
+      <li>The video's figures were transcribed from its YouTube transcript; the timeline was compiled from the news and official reports linked in each entry.</li>
+      <li>Industry jobs come from the BLS employment survey (via FRED and the BLS API) and industry output from the Federal Reserve's industrial production indexes. Small industries can swing several percent on a few thousand jobs, and recent months will be revised.</li>
+      <li>The project list and pipeline figures were compiled from company filings, press releases, news reports and private or advocacy trackers, linked under the project chart and in each dataset. Investment and job figures are what companies announced, not money spent or people hired, and the trackers disagree with each other on totals.</li>
+      <li>The video was posted January 8, 2025, so this follow-up covers almost two years.</li>
+    </ul>
+  </details>
+</article>
+
+<script>
+(function () {
+  const TW = (window.TW = {});
+  const parseM = d3.utcParse('%Y-%m');
+  TW.parseM = parseM;
+  const fmts = {
+    pct: (v) => d3.format('.1f')(v) + '%',
+    pct0: (v) => d3.format('.0f')(v) + '%',
+    pctsigned: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('.1f')(Math.abs(v)) + '%',
+    bn: (v) => (v < 0 ? '−' : '') + '$' + d3.format(',.0f')(Math.abs(v)) + 'B',
+    bn1: (v) => (v < 0 ? '−' : '') + '$' + d3.format(',.1f')(Math.abs(v)) + 'B',
+    int: (v) => d3.format(',')(v),
+    num: (v) => String(v),
+    tn: (v) => '$' + d3.format(',.1f')(v / 1000) + 'T',
+    of64: (v) => String(v) + ' of 64',
+  };
+  TW.fmts = fmts;
+  TW.colors = () => (window.dash && dash.colors) || ['currentColor', 'currentColor', 'currentColor'];
+
+  TW.statusOf = (ids) => {
+    for (const id of ids) { const s = dash.data(id).status; if (s !== 'ok') return s; }
+    return 'ok';
+  };
+  TW.placeholder = (el, st) => {
+    el.replaceChildren();
+    if (st === 'loading') { el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const p = document.createElement('div');
+    p.className = 'tw-msg';
+    p.textContent = st === 'error' ? 'This chart could not load its data.' : '—';
+    el.appendChild(p);
+  };
+  TW.measure = (svg, strs, cls) => {
+    const t = svg.append('text').attr('class', cls || 'tw-tick');
+    let m = 0;
+    strs.forEach((s) => { t.text(s); m = Math.max(m, t.node().getComputedTextLength()); });
+    t.remove();
+    return m;
+  };
+  TW.tip = (el) => {
+    const d = document.createElement('div');
+    d.className = 'tw-tip'; d.hidden = true; el.appendChild(d);
+    return {
+      show(title, rows, px, py) {
+        d.replaceChildren();
+        const h = document.createElement('div'); h.className = 'tw-tip-h'; h.textContent = title; d.appendChild(h);
+        rows.forEach((r) => {
+          const row = document.createElement('div'); row.className = 'tw-tip-r';
+          if (r.color) { const s = document.createElement('i'); s.className = 'tw-sw'; s.style.background = r.color; row.appendChild(s); }
+          const a = document.createElement('span'); a.textContent = r.label; row.appendChild(a);
+          const b = document.createElement('span'); b.textContent = r.value; row.appendChild(b);
+          d.appendChild(row);
+        });
+        d.hidden = false;
+        const W = el.clientWidth, tw = d.offsetWidth, th = d.offsetHeight;
+        let left = px + 14; if (left + tw > W) left = px - tw - 14; if (left < 0) left = 0;
+        let top = py - th - 10; if (top < 0) top = py + 14;
+        d.style.left = left + 'px'; d.style.top = top + 'px';
+      },
+      hide() { d.hidden = true; },
+    };
+  };
+
+  // Line chart: o = {rows, x, series:[{key,label,color,fmt}], yFmt, tipFmt, height, yDomain, refs:[{y,label}], marks:[{x,label}], endLabels, aria}
+  TW.line = (el, o) => {
+    el.replaceChildren(); el.classList.remove('dash-skeleton');
+    const W = Math.max(260, el.clientWidth || 600), H = o.height || 280;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+    const rows = o.rows.map((r) => Object.assign({}, r, { _x: parseM(r[o.x]) })).filter((r) => r._x);
+    const vals = rows.flatMap((r) => o.series.map((s) => r[s.key])).filter((v) => v != null);
+    const yScale = d3.scaleLinear().domain(o.yDomain || [Math.min(0, d3.min(vals)), d3.max(vals)]).nice();
+    const ticks = yScale.ticks(H < 300 ? 5 : 6);
+    const ml = Math.ceil(TW.measure(svg, ticks.map(o.yFmt))) + 10;
+    const mr = o.endLabels ? Math.ceil(TW.measure(svg, o.series.map((s) => s.label), 'tw-lbl')) + 14 : 14;
+    const m = { t: (o.marks || []).some((k) => k.row) ? 36 : 22, r: mr, b: 24, l: ml };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r._x)).range([m.l, W - m.r]);
+    const y = yScale.range([H - m.b, m.t]);
+    svg.append('g').selectAll('line').data(ticks).join('line').attr('class', 'tw-grid')
+      .attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'tw-tick')
+      .attr('x', m.l - 8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(o.yFmt);
+    const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / 70)));
+    svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'tw-tick')
+      .attr('x', x).attr('y', H - 6).attr('text-anchor', 'middle').text(d3.utcFormat('%Y'));
+    const y0 = yScale.domain()[0] < 0 ? y(0) : H - m.b;
+    svg.append('line').attr('class', 'tw-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y0).attr('y2', y0);
+    (o.marks || []).forEach((mk) => {
+      const xx = x(parseM(mk.x));
+      if (xx == null || isNaN(xx)) return;
+      const ly = m.t - 10 - (mk.row ? 0 : ((o.marks || []).some((k) => k.row) ? 14 : 0));
+      svg.append('line').attr('class', 'tw-mark').attr('x1', xx).attr('x2', xx).attr('y1', ly + 6).attr('y2', H - m.b);
+      const t = svg.append('text').attr('class', 'tw-lbl-muted').attr('y', ly).attr('x', xx).text(mk.label);
+      const len = t.node().getComputedTextLength();
+      const right = xx + 4 + len <= W;
+      t.attr('x', right && !mk.left ? xx + 4 : xx - 4).attr('text-anchor', right && !mk.left ? 'start' : 'end');
+    });
+    (o.refs || []).forEach((rf) => {
+      svg.append('line').attr('class', 'tw-ref').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(rf.y)).attr('y2', y(rf.y));
+      svg.append('text').attr('class', 'tw-lbl-muted').attr('x', m.l + 4).attr('y', y(rf.y) - 5).text(rf.label);
+    });
+    const ends = [];
+    o.series.forEach((s) => {
+      const line = d3.line().defined((r) => r[s.key] != null).x((r) => x(r._x)).y((r) => y(r[s.key]));
+      svg.append('path').datum(rows).attr('fill', 'none').attr('stroke-width', 2).attr('stroke-linejoin', 'round').style('stroke', s.color).attr('d', line);
+      const last = rows.slice().reverse().find((r) => r[s.key] != null);
+      if (last) ends.push({ s, x: x(last._x), y: y(last[s.key]) });
+    });
+    if (o.endLabels) {
+      ends.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+      ends.forEach((e) => svg.append('text').attr('class', 'tw-lbl').attr('x', e.x + 6).attr('y', e.y).attr('dy', '0.32em').text(e.s.label));
+    }
+    // hover layer
+    const tip = TW.tip(el);
+    const cross = svg.append('line').attr('class', 'tw-cross').attr('y1', m.t).attr('y2', H - m.b).style('display', 'none');
+    const dots = o.series.map((s) => svg.append('circle').attr('r', 4).style('fill', s.color).attr('stroke', 'var(--color-panel)').attr('stroke-width', 2).style('display', 'none'));
+    const bis = d3.bisector((r) => r._x).center;
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Math.max(0, W - m.l - m.r)).attr('height', Math.max(0, H - m.t - m.b))
+      .attr('fill', 'transparent').style('cursor', 'crosshair')
+      .on('pointermove', (ev) => {
+        const [px, py] = d3.pointer(ev, svg.node());
+        const r = rows[bis(rows, x.invert(px))];
+        if (!r) return;
+        const cx = x(r._x);
+        cross.attr('x1', cx).attr('x2', cx).style('display', null);
+        o.series.forEach((s, i) => {
+          if (r[s.key] == null) dots[i].style('display', 'none');
+          else dots[i].attr('cx', cx).attr('cy', y(r[s.key])).style('display', null);
+        });
+        tip.show(o.tipTitle(r), o.series.map((s) => ({ color: s.color, label: s.label, value: r[s.key] == null ? 'no data' : s.fmt(r[s.key]) })), cx, py);
+      })
+      .on('pointerleave', () => { cross.style('display', 'none'); dots.forEach((d) => d.style('display', 'none')); tip.hide(); });
+  };
+})();
+</script>
+
+<script>
+// Every inline number: reads its own data-source / data-field / data-where.
+dash.draw('v', (el) => {
+  const d = dash.data(el.dataset.source);
+  if (d.status !== 'ok') {
+    if (d.status === 'loading') el.classList.add('dash-skeleton'); else el.classList.remove('dash-skeleton');
+    el.textContent = '—';
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  const [k, raw] = (el.dataset.where || '').split('=');
+  const val = decodeURIComponent(raw || '');
+  const row = d.data.find((r) => String(r[k]) === val);
+  const x = row ? row[el.dataset.field] : null;
+  el.textContent = x == null || x === '' ? '—' : (TW.fmts[el.dataset.fmt] || String)(Number(x));
+});
+
+// Legend swatches take the series colors.
+dash.onData(() => {
+  const c = TW.colors();
+  document.querySelectorAll('.tw [data-sw]').forEach((s) => { s.style.background = c[+s.dataset.sw]; });
+});
+
+dash.draw('tariff', (el) => {
+  const st = TW.statusOf(['tariff_rate']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  const c = TW.colors();
+  TW.line(el, {
+    rows: dash.data('tariff_rate').data, x: 'quarter',
+    series: [{ key: 'effective_rate_pct', label: 'Tariff rate', color: c[0], fmt: TW.fmts.pct }],
+    yFmt: (v) => v + '%', yDomain: [0, 12],
+    marks: [{ x: '2025-01', label: 'Video posted', left: true }, { x: '2026-02', label: 'Court ruling', row: 1, left: true }],
+    tipTitle: (r) => { const d = TW.parseM(r.quarter); return 'Q' + (Math.floor(d.getUTCMonth() / 3) + 1) + ' ' + d.getUTCFullYear(); },
+    aria: 'Line chart of US customs duties as a share of goods imports from 1959 to 2026. The rate falls from about 7% in the 1960s to under 2% in the 2000s, rises to about 3% after 2018, jumps to about 11% in late 2025 and eases to about 7% in mid-2026.',
+  });
+});
+
+dash.draw('trade', (el) => {
+  const st = TW.statusOf(['trade_monthly']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const rows = dash.data('trade_monthly').data.map((r) => Object.assign({}, r, { _x: TW.parseM(r.month) }));
+  const c = TW.colors();
+  const W = Math.max(260, el.clientWidth || 600), H = 280;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Bar chart of the monthly US trade balance from 2017 to October 2026. Deficits widen from about 40 billion dollars a month in 2017 to a spike of 133 billion in March 2025, shrink in mid-2025, then widen again to 120 billion in October 2026.');
+  const y = d3.scaleLinear().domain([d3.min(rows, (r) => r.balance_bn), 0]).nice();
+  const ticks = y.ticks(5);
+  const fmtY = (v) => (v < 0 ? '−$' : '$') + Math.abs(v) + 'B';
+  const ml = Math.ceil(TW.measure(svg, ticks.map(fmtY))) + 10;
+  const m = { t: 22, r: 10, b: 24, l: ml };
+  const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([m.l, W - m.r]).paddingInner(0.2);
+  y.range([H - m.b, m.t]);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('class', 'tw-grid').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('class', 'tw-tick').attr('x', m.l - 8).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(fmtY);
+  const years = rows.filter((r) => r.month.endsWith('-01') && (W > 520 || +r.month.slice(0, 4) % 2 === 1));
+  svg.append('g').selectAll('text').data(years).join('text').attr('class', 'tw-tick').attr('x', (r) => x(r.month)).attr('y', H - 6).text((r) => r.month.slice(0, 4));
+  const mk = x('2025-01') - x.step() * x.paddingInner() / 2;
+  svg.append('line').attr('class', 'tw-mark').attr('x1', mk).attr('x2', mk).attr('y1', m.t - 4).attr('y2', H - m.b);
+  svg.append('text').attr('class', 'tw-lbl-muted').attr('x', mk - 4).attr('y', m.t - 10).attr('text-anchor', 'end').text('Video posted');
+  const bars = svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.month)).attr('width', Math.max(1, x.bandwidth()))
+    .attr('y', y(0)).attr('height', (r) => Math.max(0, y(r.balance_bn) - y(0))).attr('rx', Math.min(2, x.bandwidth() / 2))
+    .style('fill', c[0]);
+  svg.append('line').attr('class', 'tw-base').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0));
+  const tip = TW.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.month) - (x.step() - x.bandwidth()) / 2).attr('width', x.step())
+    .attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      bars.style('opacity', (b) => (b === r ? 1 : 0.45));
+      tip.show(d3.utcFormat('%B %Y')(r._x), [{ color: c[0], label: 'Trade balance', value: TW.fmts.bn1(r.balance_bn) }], px, py);
+    })
+    .on('pointerleave', () => { bars.style('opacity', 1); tip.hide(); });
+});
+
+dash.draw('china', (el) => {
+  const st = TW.statusOf(['china_share', 'video_claims']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  const c = TW.colors();
+  const claim = dash.data('video_claims').data.find((r) => r.id === 'china_share');
+  TW.line(el, {
+    rows: dash.data('china_share').data, x: 'month',
+    series: [{ key: 'china_share_pct', label: 'China', color: c[0], fmt: TW.fmts.pct }],
+    yFmt: (v) => v + '%', yDomain: [0, 24],
+    refs: claim ? [{ y: Number(claim.value), label: 'Video: ' + claim.value + '%' }] : [],
+    marks: [{ x: '2025-01', label: 'Video posted', left: true }],
+    tipTitle: (r) => '12 months to ' + d3.utcFormat('%b %Y')(TW.parseM(r.month)),
+    aria: 'Line chart of China\'s share of US goods imports, falling from about 22% in 2018 to about 13.5% at the end of 2024 and about 7.8% in October 2026.',
+  });
+});
+
+dash.draw('country', (el) => {
+  const st = TW.statusOf(['imports_by_country']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const c = TW.colors();
+  const yrs = ['2024', '2025', '2026'];
+  const data = dash.data('imports_by_country').data.filter((r) => yrs.includes(String(r.year)));
+  const countries = ['Mexico', 'Canada', 'China', 'Taiwan', 'Vietnam', 'India'];
+  const W = Math.max(260, el.clientWidth || 400), rowH = 52, H = countries.length * rowH + 24;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Grouped bar chart of US imports January to October for 2024, 2025 and 2026 from Mexico, Canada, China, Taiwan, Vietnam and India. China falls from 364 to 248 billion dollars while Taiwan rises from 97 to 248 and Vietnam from 112 to 242.');
+  const ml = Math.ceil(TW.measure(svg, countries, 'tw-lbl')) + 10;
+  const vmax = d3.max(data, (r) => +r.imports_jan_oct_bn);
+  const lblW = Math.ceil(TW.measure(svg, ['$' + vmax + 'B'])) + 8;
+  const m = { t: 4, r: lblW, b: 20, l: ml };
+  const x = d3.scaleLinear().domain([0, vmax]).nice().range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(countries).range([m.t, H - m.b]).paddingInner(0.25);
+  const yy = d3.scaleBand().domain(yrs).range([0, y.bandwidth()]).paddingInner(0.12);
+  const xt = x.ticks(Math.max(2, Math.floor((W - m.l - m.r) / 70)));
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'tw-grid').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
+  svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'tw-tick').attr('x', x).attr('y', H - 4).attr('text-anchor', 'middle').text((v) => '$' + v + 'B');
+  svg.append('g').selectAll('text').data(countries).join('text').attr('class', 'tw-lbl')
+    .attr('x', m.l - 8).attr('y', (k) => y(k) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((k) => k);
+  const tip = TW.tip(el);
+  const g = svg.append('g');
+  const bars = g.selectAll('rect').data(data).join('rect')
+    .attr('x', m.l).attr('y', (r) => y(r.country) + yy(String(r.year)))
+    .attr('height', yy.bandwidth()).attr('width', (r) => Math.max(0, x(+r.imports_jan_oct_bn) - m.l)).attr('rx', 2)
+    .style('fill', (r) => c[yrs.indexOf(String(r.year))]);
+  g.selectAll('text').data(data.filter((r) => String(r.year) === '2026')).join('text').attr('class', 'tw-tick')
+    .attr('x', (r) => x(+r.imports_jan_oct_bn) + 4).attr('y', (r) => y(r.country) + yy('2026') + yy.bandwidth() / 2).attr('dy', '0.32em')
+    .text((r) => '$' + r.imports_jan_oct_bn + 'B');
+  svg.append('line').attr('class', 'tw-base').attr('x1', m.l).attr('x2', m.l).attr('y1', m.t).attr('y2', H - m.b);
+  svg.append('g').selectAll('rect').data(countries).join('rect')
+    .attr('x', 0).attr('width', W).attr('y', (k) => y(k) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointermove', (ev, k) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      bars.style('opacity', (b) => (b.country === k ? 1 : 0.45));
+      tip.show(k + ', January–October', yrs.map((yr, i) => {
+        const r = data.find((d) => d.country === k && String(d.year) === yr);
+        return { color: c[i], label: yr, value: r ? '$' + r.imports_jan_oct_bn + 'B' : 'no data' };
+      }), Math.min(px, W - 10), py);
+    })
+    .on('pointerleave', () => { bars.style('opacity', 1); tip.hide(); });
+});
+
+dash.draw('prices', (el) => {
+  const st = TW.statusOf(['prices']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  const c = TW.colors();
+  TW.line(el, {
+    rows: dash.data('prices').data, x: 'month',
+    series: [
+      { key: 'cpi_yoy_pct', label: 'All items', color: c[0], fmt: TW.fmts.pctsigned },
+      { key: 'core_yoy_pct', label: 'Core', color: c[1], fmt: TW.fmts.pctsigned },
+      { key: 'core_goods_yoy_pct', label: 'Core goods', color: c[2], fmt: TW.fmts.pctsigned },
+    ],
+    endLabels: true,
+    yFmt: (v) => v + '%',
+    marks: [{ x: '2025-01', label: 'Video posted', left: true }],
+    tipTitle: (r) => d3.utcFormat('%B %Y')(TW.parseM(r.month)),
+    aria: 'Line chart of consumer price inflation from 2019 to November 2026 for all items, core and core goods. Core goods inflation rises from below zero in 2024 to about 1.5% in late 2025. All-items inflation climbs to about 4.2% in May 2026 and is 3.7% in November 2026.',
+  });
+});
+
+dash.draw('jobs', (el) => {
+  const st = TW.statusOf(['manufacturing']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  const c = TW.colors();
+  TW.line(el, {
+    rows: dash.data('manufacturing').data, x: 'month',
+    series: [{ key: 'jobs_thousands', label: 'Manufacturing jobs', color: c[0], fmt: (v) => d3.format(',')(v) + ' thousand' }],
+    yFmt: (v) => d3.format('.0f')(v / 1000) + 'M', yDomain: [10000, 18000],
+    marks: [{ x: '2025-01', label: 'Video posted', left: true }],
+    tipTitle: (r) => d3.utcFormat('%B %Y')(TW.parseM(r.month)),
+    aria: 'Line chart of US manufacturing employment from 2000 to November 2026: about 17.3 million in 2000, 11.4 million in 2010, about 12.7 million in January 2025 and about 12.7 million in November 2026.',
+  });
+});
+
+// Shorten an SVG text node with an ellipsis until it fits maxW.
+TW.fit = (t, maxW) => {
+  const n = t.node(); const full = n.textContent; let s = full;
+  while (s.length > 3 && n.getComputedTextLength() > maxW) { s = s.slice(0, -1); n.textContent = s.trimEnd() + '…'; }
+  if (n.textContent !== full) t.append('title').text(full);
+};
+
+dash.draw('industries', (el) => {
+  const st = TW.statusOf(['industry_change']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const c = TW.colors();
+  const rows = dash.data('industry_change').data.slice().sort((a, b) => b.jobs_change_pct - a.jobs_change_pct);
+  const W = Math.max(260, el.clientWidth || 600), step = 34;
+  const H = rows.length * step + 48;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Horizontal bar chart of the percent change in jobs and in output since January 2025 for ' + rows.length + ' manufacturing industries. No industry added more than about 9% more jobs. Semiconductor, motor vehicle and steel output rose 10 to 17% while their jobs were flat or down. Apparel jobs fell about 15%.');
+  const lw = Math.ceil(TW.measure(svg, rows.map((r) => r.industry), 'tw-lbl')) + 10;
+  const m = { t: 24, r: 46, b: 22, l: Math.min(lw, Math.round(W * 0.42)) };
+  const x = d3.scaleLinear().domain([-22, 24]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.industry)).range([m.t, H - m.b]).paddingInner(0.2);
+  const yy = d3.scaleBand().domain(['j', 'o']).range([0, y.bandwidth()]).paddingInner(0.12);
+  const plotW = W - m.l - m.r;
+  const xt = plotW < 300 ? [-20, -10, 0, 10, 20] : [-20, -15, -10, -5, 0, 5, 10, 15, 20];
+  const sfmt = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%';
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'tw-grid').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
+  svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'tw-tick').attr('x', x).attr('y', H - 5).attr('text-anchor', 'middle').text(sfmt);
+  svg.append('line').attr('class', 'tw-ref').attr('x1', x(20)).attr('x2', x(20)).attr('y1', m.t - 6).attr('y2', H - m.b);
+  svg.append('text').attr('class', 'tw-lbl-muted').attr('x', x(20) + 4).attr('y', m.t - 10).attr('text-anchor', 'middle').text('+20%');
+  rows.forEach((r) => {
+    const t = svg.append('text').attr('class', 'tw-lbl').attr('x', m.l - 8).attr('y', y(r.industry) + y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.industry);
+    if (r.industry === 'All manufacturing') t.style('font-weight', 'var(--cds-font-weight-medium)');
+    TW.fit(t, m.l - 10);
+  });
+  const series = [{ k: 'j', f: 'jobs_change_pct', color: c[0] }, { k: 'o', f: 'output_change_pct', color: c[1] }];
+  const g = svg.append('g');
+  series.forEach((s) => {
+    const d = rows.filter((r) => r[s.f] != null);
+    g.append('g').selectAll('rect').data(d).join('rect')
+      .attr('x', (r) => x(Math.min(0, r[s.f]))).attr('width', (r) => Math.max(1, Math.abs(x(r[s.f]) - x(0))))
+      .attr('y', (r) => y(r.industry) + yy(s.k)).attr('height', yy.bandwidth()).attr('rx', 2).style('fill', s.color);
+    if (plotW >= 240) {
+      g.append('g').selectAll('text').data(d).join('text').attr('class', 'tw-tick')
+        .attr('x', (r) => (r[s.f] >= 0 ? x(r[s.f]) + 4 : x(r[s.f]) - 4)).attr('text-anchor', (r) => (r[s.f] >= 0 ? 'start' : 'end'))
+        .attr('y', (r) => y(r.industry) + yy(s.k) + yy.bandwidth() / 2).attr('dy', '0.32em').text((r) => TW.fmts.pctsigned(r[s.f]));
+    }
+  });
+  svg.append('line').attr('class', 'tw-base').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b);
+  const tip = TW.tip(el);
+  const k = (v) => d3.format(v >= 1000 ? ',.0f' : ',.1f')(v) + 'k';
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', 0).attr('width', W).attr('y', (r) => y(r.industry) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      g.selectAll('rect').style('opacity', (b) => (b === r ? 1 : 0.4));
+      tip.show(r.industry, [
+        { color: c[0], label: 'Jobs', value: TW.fmts.pctsigned(r.jobs_change_pct) + ' (' + k(r.jobs_jan_2025_k) + ' → ' + k(r.jobs_latest_k) + ')' },
+        { color: c[1], label: 'Output', value: r.output_change_pct == null ? 'no index' : TW.fmts.pctsigned(r.output_change_pct) },
+      ], Math.min(px, W - 10), py);
+    })
+    .on('pointerleave', () => { g.selectAll('rect').style('opacity', 1); tip.hide(); });
+});
+
+dash.draw('construction', (el) => {
+  const st = TW.statusOf(['factory_construction']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  const c = TW.colors();
+  TW.line(el, {
+    rows: dash.data('factory_construction').data, x: 'month',
+    series: [{ key: 'spending_bn', label: 'Factory construction', color: c[0], fmt: (v) => '$' + d3.format(',.1f')(v) + 'B a year' }],
+    yFmt: (v) => '$' + v + 'B', yDomain: [0, 260],
+    marks: [{ x: '2022-08', label: 'CHIPS Act & IRA', row: 1, left: true }, { x: '2025-01', label: 'Video posted', left: true }],
+    tipTitle: (r) => d3.utcFormat('%B %Y')(TW.parseM(r.month)),
+    aria: 'Line chart of US construction spending on manufacturing plants from 2014 to October 2026. It hovers between 55 and 95 billion dollars a year until 2021, climbs to about 250 billion in 2024 after the CHIPS Act and Inflation Reduction Act, and falls to about 169 billion by October 2026.',
+  });
+});
+
+// Sum of direct jobs promised by the listed projects, and their share of today's factory jobs.
+dash.draw('projsum', (el) => {
+  const p = dash.data('projects'), mf = dash.data('manufacturing');
+  const need = el.dataset.what === 'count' ? [p] : [p, mf];
+  const bad = need.find((d) => d.status !== 'ok');
+  if (bad) { el.classList.toggle('dash-skeleton', bad.status === 'loading'); el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const live = p.data.filter((r) => r.direct_jobs && r.status_kind !== 'canceled');
+  const total = d3.sum(live, (r) => r.direct_jobs);
+  if (el.dataset.what === 'count') { el.textContent = String(live.length); return; }
+  if (el.dataset.what === 'total') { el.textContent = d3.format(',')(total); return; }
+  const last = mf.data.slice().sort((a, b) => String(a.month).localeCompare(String(b.month))).pop();
+  el.textContent = last ? d3.format('.2f')((100 * total) / (last.jobs_thousands * 1000)) + '%' : '—';
+});
+
+dash.draw('projects', (el) => {
+  const st = TW.statusOf(['projects']);
+  if (st !== 'ok') return TW.placeholder(el, st);
+  el.replaceChildren(); el.classList.remove('dash-skeleton');
+  const c = TW.colors();
+  const all = dash.data('projects').data;
+  const rows = all.filter((r) => r.start_year && r.production_year && r.status_kind !== 'canceled')
+    .sort((a, b) => a.production_year - b.production_year || a.start_year - b.start_year);
+  const W = Math.max(260, el.clientWidth || 600), step = 46;
+  const H = rows.length * step + 48;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Timeline of ' + rows.length + ' large US factory projects from construction start to planned first production. Texas Instruments\' Sherman chip fab is producing. TSMC\'s second Arizona fab and Samsung\'s Texas fab are due in 2027, Hyundai\'s Louisiana steel mill and IBM\'s quantum plant in 2029, and Micron, Intel and three Eli Lilly plants between 2030 and 2032.');
+  const jobsTxt = (r) => (r.direct_jobs ? d3.format(',')(r.direct_jobs) + ' jobs' : r.status_kind === 'delayed' ? 'delayed' : 'not stated');
+  const sub = (r) => r.project + ', ' + r.place;
+  const lw = Math.ceil(Math.max(TW.measure(svg, rows.map((r) => r.company), 'tw-lbl'), TW.measure(svg, rows.map(sub), 'tw-lbl-muted'))) + 12;
+  const mr = Math.ceil(TW.measure(svg, rows.map(jobsTxt))) + 14;
+  const m = { t: 24, r: mr, b: 22, l: Math.min(lw, Math.round(W * 0.42)) };
+  const x = d3.scaleLinear().domain([2022, 2033]).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.id)).range([m.t, H - m.b]).paddingInner(0.3);
+  const plotW = W - m.l - m.r;
+  const xt = d3.range(2022, 2034, plotW < 330 ? 3 : plotW < 500 ? 2 : 1);
+  svg.append('g').selectAll('line').data(xt).join('line').attr('class', 'tw-grid').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
+  svg.append('g').selectAll('text').data(xt).join('text').attr('class', 'tw-tick').attr('x', x).attr('y', H - 5).attr('text-anchor', 'middle').text((v) => v);
+  const now = 2026 + 11 / 12;
+  svg.append('line').attr('class', 'tw-mark').attr('x1', x(now)).attr('x2', x(now)).attr('y1', m.t - 6).attr('y2', H - m.b);
+  svg.append('text').attr('class', 'tw-lbl-muted').attr('x', x(now) - 4).attr('y', m.t - 10).attr('text-anchor', 'end').text('Today');
+  const g = svg.append('g');
+  rows.forEach((r) => {
+    const yc = y(r.id) + y.bandwidth() / 2;
+    TW.fit(svg.append('text').attr('class', 'tw-lbl').attr('x', m.l - 10).attr('y', yc - 7).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.company), m.l - 12);
+    TW.fit(svg.append('text').attr('class', 'tw-lbl-muted').attr('x', m.l - 10).attr('y', yc + 8).attr('dy', '0.32em').attr('text-anchor', 'end').text(sub(r)), m.l - 12);
+    const xs = x(r.start_year), xe = x(r.production_year + 0.5), xn = Math.min(xe, x(now));
+    const row = g.append('g').datum(r);
+    row.append('rect').attr('x', xs).attr('width', Math.max(0, xn - xs)).attr('y', yc - 5).attr('height', 10).attr('rx', 2).style('fill', c[0]);
+    if (xe > xn) row.append('rect').attr('x', xn).attr('width', xe - xn).attr('y', yc - 5).attr('height', 10).attr('rx', 2).style('fill', c[0]).style('opacity', 0.3);
+    const done = r.status_kind === 'open';
+    row.append('circle').attr('cx', xe).attr('cy', yc).attr('r', 5).style('fill', done ? c[0] : 'var(--color-panel)').style('stroke', c[0]).attr('stroke-width', 2);
+    svg.append('text').attr('class', 'tw-tick').attr('x', W - m.r + 10).attr('y', yc).attr('dy', '0.32em').text(jobsTxt(r));
+  });
+  const tip = TW.tip(el);
+  el.querySelector('.tw-tip').classList.add('tw-wrap');
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', 0).attr('width', W).attr('y', (r) => y(r.id) - (y.step() - y.bandwidth()) / 2).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => {
+      const [px, py] = d3.pointer(ev, svg.node());
+      g.selectAll('g').style('opacity', (b) => (b === r ? 1 : 0.4));
+      tip.show(r.company + ': ' + r.project, [
+        { label: 'Where', value: r.place },
+        { label: 'Cost', value: r.investment_bn ? '$' + r.investment_bn + 'B' : 'part of a wider pledge' },
+        { label: 'Permanent jobs', value: r.direct_jobs ? d3.format(',')(r.direct_jobs) : 'not stated' },
+        { label: 'First production', value: String(r.production_year) },
+        { label: 'Status', value: r.status },
+      ], Math.min(px, W - 10), py);
+    })
+    .on('pointerleave', () => { g.selectAll('g').style('opacity', 1); tip.hide(); });
+  // Canceled projects and sources, as text under the chart.
+  const note = document.createElement('p'); note.className = 'tw-note';
+  const gone = all.filter((r) => r.status_kind === 'canceled');
+  if (gone.length) {
+    note.appendChild(document.createTextNode('Canceled since 2025, among others: ' + gone.map((r) => r.company + ' ' + r.project.toLowerCase() + ', ' + r.place + (r.investment_bn ? ' ($' + r.investment_bn + 'B)' : '')).join('; ') + '. '));
+  }
+  note.appendChild(document.createTextNode('Sources: '));
+  all.forEach((r, i) => {
+    if (!/^https?:\/\//.test(r.source || '')) return;
+    const a = document.createElement('a'); a.href = r.source; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = r.company + (all.filter((q) => q.company === r.company).length > 1 ? ' (' + r.place.split(',')[0] + ')' : '');
+    note.appendChild(a);
+    note.appendChild(document.createTextNode(i < all.length - 1 ? ', ' : '.'));
+  });
+  el.appendChild(note);
+});
+
+dash.draw('timeline', (el) => {
+  const d = dash.data('milestones');
+  el.replaceChildren();
+  if (d.status !== 'ok') {
+    if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+    el.classList.remove('dash-skeleton');
+    const li = document.createElement('li'); li.textContent = d.status === 'error' ? 'The timeline could not load.' : '—'; el.appendChild(li);
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  const rows = d.data.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const dollars = { ieepa_paid: true, refunded: true };
+  const fmtDay = d3.utcFormat('%B %-d, %Y'), fmtMon = d3.utcFormat('%B %Y');
+  rows.forEach((r) => {
+    const li = document.createElement('li');
+    const t = document.createElement('time');
+    t.textContent = r.date.length > 7 ? fmtDay(d3.utcParse('%Y-%m-%d')(r.date)) : fmtMon(d3.utcParse('%Y-%m')(r.date));
+    li.appendChild(t);
+    li.appendChild(document.createTextNode(r.event));
+    if (dollars[r.id] && r.value != null) {
+      li.appendChild(document.createTextNode(': about '));
+      const b = document.createElement('b');
+      b.setAttribute('data-source', 'milestones'); b.setAttribute('data-field', 'value'); b.setAttribute('data-where', 'id=' + r.id);
+      b.textContent = '$' + r.value + 'B';
+      li.appendChild(b);
+    }
+    li.appendChild(document.createTextNode(' '));
+    if (/^https?:\/\//.test(r.source || '')) {
+      const a = document.createElement('a'); a.href = r.source; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '(source)';
+      li.appendChild(a);
+    }
+    el.appendChild(li);
+  });
+});
+</script>
+
+<p class="tw-foot">Data pulled December 11, 2026 from FRED (Federal Reserve Bank of St. Louis), the Bureau of Labor Statistics, the Census Bureau and the reports linked on the page. Charts and analysis made with Claude.</p>
+</body>
+</html>
